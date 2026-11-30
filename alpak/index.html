@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlpaK’ games · Strategic website briefing</title>
+<style>
+@font-face {
+  font-family: Syne;
+  src: url(assets/Syne-normal-800-latin.woff2) format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url(assets/PlusJakartaSans-normal-400-latin.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url(assets/PlusJakartaSans-normal-700-latin.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --paper: #f2e8d2;
+  --ink: #201e37;
+  --red: #aa3527;
+  --coral: #ffa189;
+  --thin: #201e3750;
+  --gutter: clamp(1.15rem, 6vw, 6.5rem);
+  --display: Syne, "Plus Jakarta Sans", sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 "Plus Jakarta Sans", Arial, sans-serif; }
+a { color: var(--red); text-underline-offset: .26em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+p { margin: .45rem 0 .75rem; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.05em; line-height: 1; margin: 0; }
+h2 { font-size: clamp(2.5rem, 6vw, 5.4rem); max-width: 13ch; margin-block: .55rem 1.15rem; }
+h3 { font-size: clamp(1.28rem, 2.8vw, 2.15rem); }
+ul { padding-left: 1.25rem; }
+li + li { margin-top: .48rem; }
+.label { color: var(--red); font: 700 .76rem/1.45 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.shell, .page-section { width: min(100% - var(--gutter) * 2, 74rem); margin-inline: auto; }
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: min(700px, 85svh);
+  display: grid;
+  align-items: center;
+  border-top: 6px solid var(--ink);
+  padding-block: clamp(3rem, 9vw, 8rem);
+}
+.cover .shell { z-index: 1; position: relative; }
+.cover h1 { font-size: clamp(3rem, 8.6vw, 8rem); line-height: .87; margin-block: .2em .3em; }
+.cover h1 span { display: block; }
+.cover h1 span:last-child { color: var(--red); }
+.cover .deck { max-width: min(44ch, 51%); }
+.deck { font: italic 1.3rem/1.35 Georgia, serif; }
+.cover .meta { font-size: .79rem; max-width: 43ch; }
+.plate {
+  position: absolute;
+  inset: -10% -1% -10% 27%;
+  background: var(--coral);
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateY(var(--plate-y, 0px)) scale(1.06);
+}
+.plate img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 64% center; filter: grayscale(1) contrast(1.17); mix-blend-mode: multiply; }
+.plate::after { content: ""; position: absolute; inset: 0; background: radial-gradient(var(--ink) .8px, transparent 1.35px) center / 5px 5px; opacity: .31; mix-blend-mode: multiply; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper) 0%, var(--paper) 36%, #f2e8d2e8 47%, #f2e8d200 77%); pointer-events: none; }
+.cover-copy { transform: translateY(var(--type-y, 0px)); }
+.jump { background: var(--ink); padding-block: .95rem; }
+.jump .shell { display: flex; flex-wrap: wrap; gap: .55rem 1.65rem; }
+.jump a { color: var(--paper); font: 700 .78rem/1.6 var(--mono); text-underline-offset: .35em; }
+.page-section { padding-block: clamp(3rem, 7vw, 6.5rem); }
+.task { border-top: 2px solid var(--thin); padding-block: 1.25rem; scroll-margin-top: 1rem; }
+.task h3 { color: var(--red); margin-bottom: .65rem; }
+.task p, .task ul { max-width: 75ch; }
+.submit { border-block: 1px solid var(--thin); margin-top: 1rem; padding-block: 1rem; }
+.strategy { background: var(--ink); color: var(--paper); border-top: 5px solid var(--coral); --red: var(--coral); --thin: #f2e8d24d; }
+.strategy .page-section { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); gap: clamp(1rem, 5vw, 5rem); }
+.strategy-head { align-self: start; position: sticky; top: 2.2rem; }
+.strategy-head p { max-width: 30ch; }
+.field { padding-block: 1.2rem; border-top: 1px solid var(--thin); }
+.field h3 { margin-bottom: .8rem; }
+.field p { max-width: 73ch; }
+.prompt { border-inline-start: 2px solid var(--red); padding-inline-start: .85rem; }
+.prompt strong { color: var(--red); }
+.market { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem 1.4rem; }
+.agenda { padding: 0; list-style: none; max-width: 66rem; }
+.agenda li { display: grid; grid-template-columns: 5rem 1fr; gap: .75rem; border-top: 1px solid var(--thin); padding: .7rem 0; }
+.agenda strong { color: var(--red); font-family: var(--mono); }
+.credits { border-top: 1px solid var(--thin); margin-top: 1.7rem; padding-top: .85rem; font-size: .84rem; }
+@media (max-width: 750px) {
+  .cover { min-height: auto; padding-block: 2.7rem; }
+  .cover h1 { font-size: clamp(2.2rem, 10vw, 4.1rem); }
+  .cover .deck { max-width: 31ch; }
+  .plate { inset-inline-start: 12%; inset-block-end: 10%; }
+  .plate img { object-position: 68% center; }
+  .cover::after { background: linear-gradient(90deg,var(--paper),#f2e8d2c9 59%,#f2e8d248),linear-gradient(0deg,var(--paper) 4%,transparent 42%); }
+  .strategy .page-section, .market { grid-template-columns: 1fr; }
+  .strategy-head { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .plate, .cover-copy { transform: none; }
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="plate" aria-hidden="true"><img src="assets/palmares.webp" alt="" width="1438" height="810" fetchpriority="high"></div>
+  <div class="shell cover-copy">
+    <div class="label">AlpaK’ games · Website and digital presence</div>
+    <h1><span>Strategic website</span><span>briefing</span></h1>
+  <p class="deck">Rafael and Mari, bring one studio brief together. Henrique, bring your own view before seeing theirs. Felipe will compare the two and bring the decisions that need the full team to kickoff.</p>
+  <p class="meta">Working draft from the 30 November conversation. This brief covers AlpaK’s website and how it connects with Steam, social and community channels.</p>
+  </div>
+</header>
+<nav class="jump" aria-label="Brief sections">
+  <div class="shell"><a href="#rafael-mari">Rafael and Mari</a><a href="#henrique">Henrique</a><a href="#felipe">Felipe</a><a href="#questions">Strategic questions</a><a href="#kickoff">Kickoff</a></div>
+</nav>
+<main>
+<section class="page-section" aria-labelledby="responsibilities">
+  <h2 id="responsibilities">What to bring</h2>
+  <article class="task" id="rafael-mari">
+    <h3>Rafael and Mari · One joint studio brief</h3>
+    <ul>
+      <li><strong>Rafael</strong> brings the studio goal, primary audience and the main action the website should support. Share the current channels and any existing documentation. Identify who can approve content and own publication.</li>
+      <li><strong>Mari</strong> brings the current identity and communication, examples that feel right or wrong, and a short list of assets ready for the web. Flag cultural references, copy and visual material that need review or credit.</li>
+      <li><strong>Together</strong> answer the strategic questions below in one response. Link to the source files and mark open decisions.</li>
+    </ul>
+  </article>
+  <article class="task" id="henrique">
+    <h3>Henrique · One independent response</h3>
+    <p>Answer the same questions in your own words. Suggest one existing clip or still that would help a new visitor understand QuilomboZ. Flag what is suitable for the website and any approval or production constraint. Send your response separately before comparing with the studio brief.</p>
+  </article>
+  <article class="task" id="felipe">
+    <h3>Felipe · One synthesis and a focused kickoff</h3>
+    <p>Combine the briefs into shared decisions, differences and missing evidence. Bring the homepage wireframe and a short set of references. After kickoff, send the agreed scope, owners and review dates.</p>
+  </article>
+  <p class="submit"><strong>Before kickoff:</strong> Share your response with Felipe as a document, bullet list or voice note. Mark any answer you want the team to work through together. Use approved materials or mark them for internal review.</p>
+</section>
+<section id="questions" class="strategy" aria-labelledby="questions-title">
+  <div class="page-section">
+    <div class="strategy-head">
+      <div class="label">Strategic intake</div>
+      <h2 id="questions-title">Seven questions to answer</h2>
+      <p class="deck">Use the starting points to react. Bring short answers and examples.</p>
+    </div>
+    <div>
+  <article class="field">
+    <h3>1. Goal and success</h3>
+    <p><strong>Starting point</strong> · Give AlpaK a credible home and make it easy to understand QuilomboZ and reach Steam. Steam, social and community remain the routes people are already using.</p>
+    <p class="prompt"><strong>Bring</strong> · Pick one outcome for the first website release. What should a visitor understand or do next, and where should the site send them? Name one success signal, for example visitors can explain what AlpaK makes, find the Steam page or locate the right press contact.</p>
+  </article>
+  <article class="field">
+    <h3>2. Target audience and journey</h3>
+    <p><strong>Starting point</strong> · First-time players are the working priority. Press and potential partners may need a quick route to studio facts, approved media and contact.</p>
+    <p class="prompt"><strong>Bring</strong> · Name one primary audience and one secondary audience. Where do they arrive from, what do they already know, and what might stop them taking the next step? Confirm which languages the first version needs.</p>
+  </article>
+  <article class="field">
+    <h3>3. Brand essence and ambition</h3>
+    <p><strong>Starting point</strong> · AlpaK describes its work through a decolonial perspective and historically silenced stories. QuilomboZ is the first public example we have of how that point of view translates into play.</p>
+    <p class="prompt"><strong>Bring</strong> · Complete two sentences: <em>AlpaK exists to…</em> and <em>In three years, we want people to know us for…</em> Which words belong to the studio across games? Which belong to QuilomboZ specifically?</p>
+  </article>
+  <article class="field">
+    <h3>4. Positioning and proof</h3>
+    <p><strong>Starting point</strong> · QuilomboZ pairs real-time stealth and coordinated abilities with the history of Palmares. Candidate proof includes the way the terrain affects play, the characters’ distinct abilities and the team’s research process.</p>
+    <p class="prompt"><strong>Bring</strong> · Pick the two strongest reasons to care and pair each one with something we can actually show. Include a source, approved asset or example wherever possible. If a claim needs evidence or approval, say who can confirm it.</p>
+  </article>
+  <article class="field">
+    <h3>5. Competitors and reference sites</h3>
+    <div class="market">
+      <p><strong>Game comparisons</strong><br><a href="https://b2b.latam.gamescom.global/companies/4911/projects/5419/?permanent_intro_close=true">Commandos</a> is the genre reference in AlpaK’s own project listing. <a href="https://store.daedalic.com/games/shadow-tactics-bots">Shadow Tactics</a> is a comparison for squad stealth in a historical setting.</p>
+      <p><strong>Website references</strong><br><a href="https://www.longhathouse.com/games/dandara/">Dandara</a> gives the game a distinct home. <a href="https://www.firewatchgame.com/">Firewatch</a> uses landscape to create depth. <a href="https://www.neveralonegame.com/">Never Alone</a> gives cultural context room alongside the game.</p>
+    </div>
+    <p class="prompt"><strong>Bring</strong> · Add or replace one game comparison and one website reference. For each, give the link, say why it matters, and name one thing AlpaK should learn from it.</p>
+  </article>
+  <article class="field">
+    <h3>6. Voice, feeling and visual direction</h3>
+    <p><strong>Starting point</strong> · A first-time visitor should feel drawn into the world of Palmares and confident there is a thoughtful studio behind it. Use approved game art to carry atmosphere. Explore motion when it helps explain something about the game.</p>
+    <p class="prompt"><strong>Bring</strong> · Pick three words for the feeling, one sentence in the right voice and one example that feels wrong. Link to approved marks, images and footage. Name who should review historical framing, cultural references and credits.</p>
+  </article>
+  <article class="field">
+    <h3>7. First version, constraints and ownership</h3>
+    <p><strong>Starting point</strong> · One studio homepage led by QuilomboZ. Proposed order is game and Steam action, one clear gameplay example, historical context and studio information.</p>
+    <p class="prompt"><strong>Bring</strong> · List what must be ready for the first website release and what can wait. Share the current site or staging URL, official Steam and social links, and the community or press contact route. Confirm who controls the domain, who updates the site and who gives final approval. Flag missing assets, limited team time and dependencies.</p>
+  </article>
+    </div>
+  </div>
+</section>
+<section id="kickoff" class="page-section">
+  <div class="label">Website and digital presence · Proposed workshop</div>
+  <h2>Use kickoff to make decisions</h2>
+  <p class="deck">Aim for 45 minutes in the week of 7 December, subject to team availability. Felipe shares a short synthesis and wireframe beforehand. Invite everyone to add their own observations, references or concerns, live or asynchronously.</p>
+  <ul class="agenda">
+    <li><strong>00–10</strong><span>Review the website goal and how it should support the studio’s existing channels.</span></li>
+    <li><strong>10–25</strong><span>Hear different perspectives and identify what would change the design.</span></li>
+    <li><strong>25–37</strong><span>Walk the wireframe and settle audience, primary action and first version scope.</span></li>
+    <li><strong>37–45</strong><span>Confirm who owns assets, content review and publication, and when the team reviews the next draft.</span></li>
+  </ul>
+  <footer class="credits">Outcome · A revised brief, decisions recorded with owners, an asset shortlist and a date for the first design review.<br>Cover artwork from the <a href="https://store.steampowered.com/app/4596660/QuilomboZ_Palmares/">QuilomboZ: Palmares Steam listing</a>.</footer>
+</section>
+</main>
+<script>
+const cover = document.querySelector('.cover');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let pending = false;
+
+function drawDepth() {
+  pending = false;
+  const travel = Math.min(cover.offsetHeight, Math.max(0, scrollY));
+  cover.style.setProperty('--plate-y', `${travel * 0.24}px`);
+  cover.style.setProperty('--type-y', `${travel * -0.07}px`);
+}
+
+function requestDepth() {
+  if (pending || reducedMotion.matches) return;
+  pending = true;
+  requestAnimationFrame(drawDepth);
+}
+
+addEventListener('scroll', requestDepth, { passive: true });
+addEventListener('resize', requestDepth);
+reducedMotion.addEventListener('change', requestDepth);
+requestDepth();
+</script>
+</body>
+</html>

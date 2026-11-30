@@ -12,6 +12,7 @@ on:
       - 'beta/templates/**'
       - 'beta/work/**'
       - 'beta/*.html'
+      - 'alpak/**'
       - 'beta/site.json'
       - 'beta/scripts/build_site.py'
       - 'beta/scripts/audit_site.py'
@@ -42,6 +43,10 @@ jobs:
           python3 beta/scripts/build_site.py
           python3 beta/scripts/audit_site.py
           python3 beta/scripts/prepare_release.py
+      - name: Include unlisted AlpaK briefing
+        run: |
+          mkdir -p .release/public/alpak
+          cp -R alpak/. .release/public/alpak/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
