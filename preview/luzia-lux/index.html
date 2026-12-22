@@ -11,7 +11,7 @@
 <link rel="icon" href="../../img/favicon.ico">
 <link rel="stylesheet" href="../../assets/site.css?v=63d2e8c63c7c">
 <link rel="stylesheet" href="../../work/luzia-new-chat/assets/case.css?v=ddc1d02cf2fe">
-<link rel="stylesheet" href="assets/case.css?v=73a6dae45352">
+<link rel="stylesheet" href="assets/case.css?v=3b85afe2f327">
 <link rel="stylesheet" href="../../assets/related-cases.css?v=505c06df3ce0">
 <link rel="stylesheet" href="../../assets/devices.css?v=bd6c3461ccaf">
 <link rel="stylesheet" href="../../assets/theme-washed-blue.css?v=218dceae5271">
@@ -262,26 +262,127 @@
     document.querySelectorAll('.lux-zoom').forEach(t=>t.addEventListener('click',()=>open(t.querySelector('img'),t.dataset.title,t)));
     viewer.querySelector('button').addEventListener('click',()=>viewer.close());viewer.addEventListener('click',ev=>{if(ev.target===viewer)viewer.close()});
     viewer.addEventListener('close',()=>{viewerImage.removeAttribute('src');if(opener){opener.focus();opener=null}});
-      document.querySelectorAll('[data-steps]').forEach(section => {
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('[data-steps]').forEach(section => {
       const frames = Array.from(section.querySelectorAll('figure'));
-      let current = 0, mode = 0;
-      section.querySelectorAll('.lx-options').forEach((group, index) => {
-        const buttons = Array.from(group.querySelectorAll('button'));
-        buttons.forEach((button, i) => {
+      const groups = Array.from(section.querySelectorAll('.lx-options'));
+      const buttons = Array.from(groups[0].querySelectorAll('button'));
+      let current = 0, mode = 0, timer = null, playing = false, previousLayer = null, characterLayer = null, motionGeneration = 0;
+      const live = section.querySelector('[aria-live]');
+      const isComposer = section.dataset.filmSlot === 'composer';
+      const delay = isComposer ? 1070 : section.id === 'places' ? 1220 : 1120;
+      const playback = document.createElement('div');
+      playback.className = 'lx-playback';
+      const play = document.createElement('button');
+      play.type = 'button';
+      play.textContent = 'Play demo';
+      playback.append(play);
+      if (isComposer) groups[0].after(playback);
+      else section.querySelector('.lx-editor').append(playback);
+
+      function stop() {
+        clearTimeout(timer);
+        playing = false;
+        play.dataset.playing = 'false';
+        play.textContent = 'Play demo';
+        live?.setAttribute('aria-live', 'polite');
+        characterLayer?.remove();
+        characterLayer = null;
+      }
+      function show(index, theme, animate = true) {
+        const generation = ++motionGeneration;
+        const old = frames[current];
+        const from = characterLayer || old.querySelector('button:not([hidden]) img') || old.querySelector('img');
+        characterLayer?.remove();
+        characterLayer = null;
+        const next = frames[index];
+        const changed = index !== current || theme !== mode;
+        current = index;
+        mode = theme;
+        if (previousLayer) { previousLayer.remove(); previousLayer = null; }
+        frames.forEach((frame, j) => {
+          frame.classList.remove('lx-animating');
+          frame.hidden = j !== current;
+          frame.dataset.motionStep = j;
+          frame.querySelectorAll('.lx-expand').forEach((item, k) => item.hidden = mode !== k);
+        });
+        buttons.forEach((button, j) => button.setAttribute('aria-pressed', String(j === index)));
+        if (!changed || !animate || reduceMotion.matches || !from?.naturalWidth) return;
+        let under = null;
+        if (!isComposer) {
+          under = document.createElement('img');
+          under.className = 'lx-motion-base';
+          under.src = from.currentSrc || from.src;
+          under.alt = '';
+          under.setAttribute('aria-hidden', 'true');
+          next.prepend(under);
+        }
+        previousLayer = under;
+        next.classList.add('lx-animating');
+        setTimeout(() => {
+          under?.remove();
+          if (generation === motionGeneration) {
+            previousLayer = null;
+            next.classList.remove('lx-animating');
+          }
+        }, isComposer ? 310 : 530);
+      }
+      function advance() {
+        if (!playing) return;
+        const index = current + 1;
+        if (index >= frames.length) { stop(); return; }
+        // The Figma sequence has a distinct moment between silhouette and card.
+        if (section.id === 'characters' && index === 5 && !characterLayer) {
+          const image = document.createElement('img');
+          image.alt = '';
+          image.setAttribute('aria-hidden', 'true');
+          image.src = 'assets/story/cb-6b-' + (mode ? 'light' : 'dark') + '-sm.webp';
+          image.className = 'lx-motion-base lx-character-appear';
+          frames[current].prepend(image);
+          characterLayer = image;
+          timer = setTimeout(advance, 750);
+          return;
+        }
+        const target = Array.from(frames[index].querySelectorAll('img'))[mode];
+        target.loading = 'eager';
+        show(index, mode);
+        if (index === frames.length - 1) stop();
+        else timer = setTimeout(advance, delay);
+      }
+      play.addEventListener('click', () => {
+        if (playing) { stop(); return; }
+        if (reduceMotion.matches) return;
+        if (current === frames.length - 1) show(0, mode, false);
+        frames.forEach(frame => { Array.from(frame.querySelectorAll('img'))[mode].loading = 'eager'; });
+        playing = true;
+        play.dataset.playing = 'true';
+        play.textContent = 'Pause demo';
+        // Step-by-step browsing is announced; playback is not a rapid-fire live region.
+        live?.setAttribute('aria-live', 'off');
+        timer = setTimeout(advance, delay);
+      });
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); });
+        observer.observe(isComposer ? section : section.querySelector('.lx-frame'));
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+      reduceMotion.addEventListener?.('change', () => { if (reduceMotion.matches) stop(); });
+      section.addEventListener('click', event => { if (event.target.closest('.lx-expand,.lx-detail')) stop(); });
+      groups.forEach((group, index) => {
+        const choices = Array.from(group.querySelectorAll('button'));
+        choices.forEach((button, i) => {
           button.addEventListener('click', () => {
-            buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-            if (index) mode = i;
-            else current = i;
-            frames.forEach((frame, j) => {
-              frame.hidden = j !== current;
-              frame.querySelectorAll('.lx-expand').forEach((item, k) => item.hidden = mode !== k);
-            });
+            stop();
+            if (index) {
+              choices.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+              show(current, i, false);
+            } else show(i, mode);
           });
           button.addEventListener('keydown', event => {
             const delta = {ArrowLeft:-1, ArrowRight:1}[event.key];
             if (!delta) return;
             event.preventDefault();
-            const next = buttons[(i + delta + buttons.length) % buttons.length];
+            const next = choices[(i + delta + choices.length) % choices.length];
             next.focus();
             next.click();
           });
@@ -315,11 +416,14 @@
         return button;
       });
       section.querySelector('.lx-frame').append(pager);
-      links[0].disabled = true;
-      buttons.forEach((button, i) => button.addEventListener('click', () => {
-        links[0].disabled = !i;
+      const refreshPager = () => {
+        const i = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+        links[0].disabled = i < 1;
         links[1].disabled = i === buttons.length - 1;
-      }));
+      };
+      refreshPager();
+      const observer = new MutationObserver(refreshPager);
+      buttons.forEach(button => observer.observe(button, {attributes:true, attributeFilter:['aria-pressed']}));
     });
 </script>
 <script src="../../assets/analytics.js?v=b4cbfaaaac97" data-measurement-id="G-DS56DW9VLF" data-site-url="https://felipecaroe.github.io/portfolio/" defer></script>
