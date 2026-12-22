@@ -123,9 +123,9 @@ body:has(.lux-stage) .lux-hero .accent,body:has(.lux-stage) .lux-hero h1 .accent
 .lux-names code{font:400 13px/1.4 var(--mono);background:var(--white);padding:1px 6px;border-radius:4px}
 .lux-frow .lux-scroll{margin-top:0}
 .lux-appendix .lux-more{border-top:1px solid var(--line)}.lux-appendix .lux-more:last-child{border-bottom:1px solid var(--line)}
-.lux-more summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;cursor:pointer;list-style:none;min-height:44px}
+.lux-more summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;min-height:44px}
 .lux-more summary::-webkit-details-marker{display:none}
-.lux-more summary::after{content:"+";font:400 22px/1 var(--mono);color:var(--lux-tone);transition:transform .3s ease-in-out}
+.lux-more summary::after{content:"";flex:0 0 16px;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat;color:var(--lux-tone);transition:transform .3s ease-in-out}
 .lux-more[open] summary::after{transform:rotate(45deg)}
 .lux-more summary:focus-visible{outline:2px solid var(--accent-text);outline-offset:4px}
 .lux-more__title{font:400 clamp(1.25rem,2vw,1.6rem)/1.2 var(--serif);color:var(--ink);flex:1}
@@ -625,9 +625,9 @@ body:has(.lux-stage) .lux-hero .accent,body:has(.lux-stage) .lux-hero h1 .accent
 .lx-impact-note{border-left:3px solid #70849b;background:#eef2f6;padding:25px 28px;max-width:880px}
 .lx-impact-note h3{font:400 27px/1.15 var(--serif);margin:0 0 10px}
 .lx-impact-note p{font-size:16px;line-height:1.6;margin:0 0 10px}
-#team .lux-team>div:first-child{grid-column:1/-1;padding:20px 24px;margin:0 0 14px;border:1px solid #bac9da;background:#f7f9fc;border-radius:12px}
-#team .lux-team>div:first-child dt{font-size:19px;line-height:1.4}
-#team .lux-team>div:first-child dd{max-width:72ch;font-size:16px}
+#team .lux-team:not(.lux-team--credits)>div:first-child{grid-column:1/-1;padding:20px 24px;margin:0 0 14px;border:1px solid #bac9da;background:#f7f9fc;border-radius:12px}
+#team .lux-team:not(.lux-team--credits)>div:first-child dt{font-size:19px;line-height:1.4}
+#team .lux-team:not(.lux-team--credits)>div:first-child dd{max-width:72ch;font-size:16px}
 @media(max-width:850px){
 
 
@@ -741,10 +741,15 @@ body:has(.lux-stage) .lux-hero .accent,body:has(.lux-stage) .lux-hero h1 .accent
 .lx-composer-motion{margin:0;min-width:0;max-width:590px;justify-self:end;width:100%}
 .lx-composer-motion video{display:block;width:100%;height:auto;aspect-ratio:760/516;border-radius:16px;pointer-events:none;background:#eef3f8;object-fit:contain}
 #composer .lx-composer-motion figcaption{font:400 11px/1.5 var(--mono);letter-spacing:.02em;text-align:center;margin:10px 0 0;color:var(--muted)}
-#team .lux-team--credits{margin:0;padding:16px 0 0}
-#team .lux-team--credits>div:first-child{grid-column:auto;border:0;background:transparent;padding:0;margin:0}
-#team .lux-team--credits>div:first-child dt{font-size:inherit}
-#team .lux-team--credits>div:first-child dd{font-size:inherit}
+#team .lux-team--credits{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,4vw,48px);margin:0;padding:4px 0 0}
+#team .lux-team--credits>div{border:0;border-bottom:1px solid var(--line);padding:16px 0 18px;margin:0}
+#team .lux-team--credits>div:nth-last-child(-n+3){border-bottom:0}
+#team .lux-more__count{white-space:nowrap}
+@media(max-width:850px){
+ #team .lux-team--credits{grid-template-columns:1fr}
+ #team .lux-team--credits>div:nth-last-child(-n+3):not(:last-child){border-bottom:1px solid var(--line)}
+}
+@media(max-width:480px){.lux-more summary{gap:10px}}
 @media(max-width:700px){
  .lx-composer-layout{grid-template-columns:1fr;gap:22px}
  #composer .lx-composer-copy h2{font-size:38px;max-width:none;margin-bottom:12px}
@@ -767,3 +772,23 @@ body:has(.lux-stage) .lux-hero .accent,body:has(.lux-stage) .lux-hero h1 .accent
 .lx-talk-motion video{display:block;width:100%;height:auto;aspect-ratio:680/400;object-fit:contain;pointer-events:none;border-radius:16px;background:#f3f3f3}
 #main .lx-talk-motion figcaption{text-align:center;margin:15px 0 0}
 @media(max-width:850px){.lx-reel.lx-talk-vignette{grid-template-columns:1fr;gap:22px}.lx-talk-motion{justify-self:center}.lx-talk-motion video{border-radius:11px}}
+
+/* Quiet captions tie to their artwork, not to the wide text column. */
+#main .lux-stage figcaption,#main .lx-film__media figcaption,#main .lx-pair figcaption,
+#main .lx-cast .lx-cast-phone figcaption,#main .lx-history__archive figcaption,
+#main .lx-bestie-loop figcaption,#main #composer .lx-composer-motion figcaption,
+#main .lx-reel figcaption,#main .lx-material-boards figcaption,#main .lx-composer-states figcaption,
+#main .lux-web figcaption,#main .lux-phone figcaption{
+ font:450 13px/1.55 var(--sans,sans-serif);text-transform:none;letter-spacing:0;text-align:center;
+}
+#main .lux-web figcaption,#main .lux-phone figcaption,#main .lx-film__media figcaption{
+ color:#536174;display:block;margin:12px auto 0;max-width:38ch;
+}
+#main .lux-stage figcaption{color:#f5f4fa}
+#main .lx-reel figcaption,#main .lx-bestie-loop figcaption{color:#e4dae9}
+#main .lux-stage figcaption b{font-weight:500}
+#main .lx-cast .lx-cast-phone figcaption{margin-top:20px}
+@media(max-width:460px){
+ #main .lx-history__archive figcaption{text-align:left}
+ #main .lx-pair figcaption,#main .lx-reel figcaption,#main .lx-composer-states figcaption{font-size:12px}
+}
