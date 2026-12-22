@@ -11,7 +11,7 @@
 <link rel="icon" href="../../img/favicon.ico">
 <link rel="stylesheet" href="../../assets/site.css?v=63d2e8c63c7c">
 <link rel="stylesheet" href="../../work/luzia-new-chat/assets/case.css?v=ddc1d02cf2fe">
-<link rel="stylesheet" href="assets/case.css?v=3b85afe2f327">
+<link rel="stylesheet" href="assets/case.css?v=53b772de2488">
 <link rel="stylesheet" href="../../assets/related-cases.css?v=505c06df3ce0">
 <link rel="stylesheet" href="../../assets/devices.css?v=bd6c3461ccaf">
 <link rel="stylesheet" href="../../assets/theme-washed-blue.css?v=218dceae5271">
@@ -54,7 +54,7 @@
 <p class="meta-label case-role">Principal Product Designer and Design System Owner</p>
 </div>
 <figure class="lux-stage" data-film-poster="assets/lux-hero.webp">
-<picture><source media="(max-width:700px)" srcset="assets/01-chat-home-light.webp?v=1be6da163662" width="786" height="1704"><img src="assets/lux-hero.webp?v=21a556b7b12e" width="2400" height="1333" fetchpriority="high" alt="Luzia chat and the composer"></picture>
+<div class="lx-hero-picture"><picture><source media="(max-width:700px)" srcset="assets/01-chat-home-light.webp?v=1be6da163662" width="786" height="1704"><img src="assets/lux-hero.webp?v=21a556b7b12e" width="2400" height="1333" fetchpriority="high" alt="Luzia chat and the composer"></picture></div>
 <figcaption><span>Android · Figma export</span><span>Web · Light</span><span>iOS · Dark</span><b>iOS · New chat</b></figcaption></figure>
 <nav class="lx-nav" aria-label="Explore the redesign"><a href="#composer">Composer</a><a href="#characters">Characters</a><a href="#places">Local search</a><a href="#material">Materials</a><a href="#component">Components</a><a href="#appendix">Gallery</a></nav>
 
@@ -270,7 +270,11 @@
       let current = 0, mode = 0, timer = null, playing = false, previousLayer = null, characterLayer = null, motionGeneration = 0;
       const live = section.querySelector('[aria-live]');
       const isComposer = section.dataset.filmSlot === 'composer';
-      const delay = isComposer ? 1070 : section.id === 'places' ? 1220 : 1120;
+      const isMap = section.id === 'places';
+      const delay = isComposer ? 1070 : isMap ? 890 : 1120;
+      const finalDemoFrame = isMap ? frames.length - 2 : frames.length - 1;
+      let userExplored = false;
+      const framePanel = section.querySelector('.lx-frame');
       const playback = document.createElement('div');
       playback.className = 'lx-playback';
       const play = document.createElement('button');
@@ -278,6 +282,7 @@
       play.textContent = 'Play demo';
       playback.append(play);
       if (isComposer) groups[0].after(playback);
+      else if (isMap) framePanel.prepend(playback);
       else section.querySelector('.lx-editor').append(playback);
 
       function stop() {
@@ -330,7 +335,7 @@
       function advance() {
         if (!playing) return;
         const index = current + 1;
-        if (index >= frames.length) { stop(); return; }
+        if (index > finalDemoFrame) { stop(); return; }
         // The Figma sequence has a distinct moment between silhouette and card.
         if (section.id === 'characters' && index === 5 && !characterLayer) {
           const image = document.createElement('img');
@@ -346,13 +351,12 @@
         const target = Array.from(frames[index].querySelectorAll('img'))[mode];
         target.loading = 'eager';
         show(index, mode);
-        if (index === frames.length - 1) stop();
+        if (index === finalDemoFrame) stop();
         else timer = setTimeout(advance, delay);
       }
-      play.addEventListener('click', () => {
-        if (playing) { stop(); return; }
-        if (reduceMotion.matches) return;
-        if (current === frames.length - 1) show(0, mode, false);
+      function start() {
+        if (reduceMotion.matches || playing || document.hidden) return;
+        if (current >= finalDemoFrame) show(0, mode, false);
         frames.forEach(frame => { Array.from(frame.querySelectorAll('img'))[mode].loading = 'eager'; });
         playing = true;
         play.dataset.playing = 'true';
@@ -360,18 +364,33 @@
         // Step-by-step browsing is announced; playback is not a rapid-fire live region.
         live?.setAttribute('aria-live', 'off');
         timer = setTimeout(advance, delay);
+      }
+      play.addEventListener('click', () => {
+        userExplored = true;
+        if (playing) stop();
+        else start();
       });
       if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); });
-        observer.observe(isComposer ? section : section.querySelector('.lx-frame'));
+        // Local Search leads the eye through one real flow, not the separate place example.
+        let autoShown = false;
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) { stop(); return; }
+          if (isMap && !autoShown && !userExplored && !reduceMotion.matches
+              && !document.hidden && entry.intersectionRatio >= .60) {
+            autoShown = true;
+            start();
+          }
+        }, {threshold:isMap ? [0,.60] : 0});
+        observer.observe(isComposer ? section : framePanel);
       }
       document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
       reduceMotion.addEventListener?.('change', () => { if (reduceMotion.matches) stop(); });
-      section.addEventListener('click', event => { if (event.target.closest('.lx-expand,.lx-detail')) stop(); });
+      section.addEventListener('click', event => { if (event.target.closest('.lx-expand,.lx-detail')) { userExplored = true; stop(); } });
       groups.forEach((group, index) => {
         const choices = Array.from(group.querySelectorAll('button'));
         choices.forEach((button, i) => {
           button.addEventListener('click', () => {
+            userExplored = true;
             stop();
             if (index) {
               choices.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
@@ -399,6 +418,64 @@
       button.append(img);
       button.addEventListener('click', () => open(img, img.alt, button));
     });
+    if ('IntersectionObserver' in window) {
+      const entrances = new IntersectionObserver(entries => {
+        if (reduceMotion.matches) return;
+        entries.forEach(entry => {
+          if (!entry.isIntersecting || entry.intersectionRatio < .50) return;
+          const feature = entry.target.closest('.lux-stage,.lx-pair,.lx-cast');
+          const shots = Array.from(feature.querySelectorAll('img'));
+          // Decode only the already visible or adjacent images before their reveal.
+          Promise.allSettled(shots.map(shot => shot.decode())).then(() => {
+            const rect = entry.target.getBoundingClientRect();
+            const visible = Math.min(innerHeight,rect.bottom) - Math.max(0,rect.top);
+            if (!reduceMotion.matches && !document.hidden && visible >= .45 * rect.height) {
+              // The mobile hero uses the exact transparent Figma composer states.
+              if (feature.matches('.lux-stage') && matchMedia('(max-width:700px)').matches) {
+                const composing = document.createElement('span');
+                composing.className = 'lx-hero-composing';
+                composing.setAttribute('aria-hidden', 'true');
+                ['composer-1-line','composer-2-lines'].forEach(name => {
+                  const image = new Image();
+                  image.src = 'assets/story/' + name + '.webp';
+                  image.alt = '';
+                  composing.append(image);
+                });
+                Promise.allSettled(Array.from(composing.querySelectorAll('img')).map(image => image.decode())).then(() => {
+                  const panel = entry.target.getBoundingClientRect();
+                  const shown = Math.min(innerHeight,panel.bottom)-Math.max(0,panel.top);
+                  if (!reduceMotion.matches && shown >= .45 * panel.height) {
+                    const overlay = document.createElement('span');
+                    overlay.className = composing.className;
+                    overlay.setAttribute('aria-hidden','true');
+                    overlay.append(...composing.children);
+                    // A picture contains sources and its image only; place the layer as a sibling.
+                    entry.target.parentElement.append(overlay);
+                    feature.classList.add('lx-viewport-play');
+                    setTimeout(() => overlay.remove(), 1300);
+                  }
+                });
+              } else {
+                if (feature.matches('.lx-cast')) {
+                  const selector = feature.querySelector('.lx-detail:first-child');
+                  const profile = feature.querySelector('.lx-detail:last-child img');
+                  const frame = new Image();
+                  frame.className = 'lx-cast-transition';
+                  frame.alt = '';
+                  frame.setAttribute('aria-hidden','true');
+                  frame.src = profile.currentSrc || profile.src;
+                  selector.append(frame);
+                  setTimeout(() => frame.remove(), 950);
+                }
+                feature.classList.add('lx-viewport-play');
+              }
+              entrances.unobserve(entry.target);
+            }
+          });
+        });
+      }, {threshold:.50});
+      document.querySelectorAll('.lux-stage picture,.lx-pair figure:first-child,.lx-cast .lx-detail:first-child').forEach(target => entrances.observe(target));
+    }
     document.querySelectorAll('.lx-story').forEach(section => {
       const buttons = Array.from(section.querySelectorAll('.lx-options:not(.lx-mode) button'));
       const pager = document.createElement('div');

@@ -337,9 +337,9 @@ body:has(.lux-stage) .viewport-blur{display:none}
 @media (prefers-reduced-motion:no-preference){
  .lx-animating .lx-expand,.lx-animating .lx-detail{animation:lx-state-in .33s ease-out both}
  #composer .lx-animating .lx-detail{animation:lx-composer-in .28s cubic-bezier(.22,.74,.18,1) both}
- #places .lx-animating[data-motion-step="1"] .lx-expand{animation:lx-carousel-in .38s cubic-bezier(.22,.74,.18,1) both}
- #places .lx-animating[data-motion-step="2"] .lx-expand{animation:lx-map-in .48s cubic-bezier(.22,.74,.18,1) both}
- #places .lx-animating[data-motion-step="3"] .lx-expand{animation:lx-pin-in .42s cubic-bezier(.22,.74,.18,1) both}
+ #places .lx-animating[data-motion-step="1"] .lx-expand{animation:lx-carousel-in .31s cubic-bezier(.45,0,.25,1) both}
+ #places .lx-animating[data-motion-step="2"] .lx-expand{animation:lx-map-in .38s cubic-bezier(.45,0,.25,1) both}
+ #places .lx-animating[data-motion-step="3"] .lx-expand{animation:lx-pin-in .34s cubic-bezier(.45,0,.25,1) both}
  #places .lx-animating[data-motion-step="4"] .lx-expand{animation:lx-sheet-in .45s cubic-bezier(.22,.74,.18,1) both}
  #characters .lx-character-appear{z-index:3;animation:lx-state-in .42s ease-out both}
  #characters .lx-animating[data-motion-step="5"] .lx-expand{animation:lx-marina-in .50s cubic-bezier(.22,.74,.18,1) both}
@@ -353,3 +353,61 @@ body:has(.lux-stage) .viewport-blur{display:none}
  @keyframes lx-sheet-in{from{clip-path:inset(68% 0 0 round 8% / 4%)}to{clip-path:inset(0 round 8% / 4%)}}
  @keyframes lx-marina-in{from{clip-path:inset(21% 13% 28% round 8% / 4%);transform:perspective(900px) rotateY(-7deg) scale(.98)}to{clip-path:inset(0 round 8% / 4%);transform:none}}
 }
+
+/* One short editorial beat per selected section. Screens never start hidden. */
+#places .lx-frame .lx-playback{margin:0 0 16px}
+#places .lx-frame .lx-playback button{width:auto;margin:0}
+@media (prefers-reduced-motion:no-preference){
+ .lux-stage picture,.lx-pair .lx-detail,.lx-cast .lx-detail{position:relative}
+ .lux-stage picture{display:block}
+
+  .lux-stage.lx-viewport-play picture > img{animation:lx-hero-lift .56s cubic-bezier(.38,0,.25,1) both}
+ .lx-pair.lx-viewport-play figure:first-child .lx-detail::after{--cue-x:3%;--cue-y:70%;--cue-w:94%;--cue-h:17%;--cue-ink:#5c7896;--cue-delay:0s}
+ .lx-pair.lx-viewport-play figure:last-child .lx-detail::after{--cue-x:3%;--cue-y:88%;--cue-w:94%;--cue-h:7%;--cue-ink:#4e7a9e;--cue-delay:.19s}
+ .lx-pair.lx-viewport-play figure:last-child .lx-detail{animation:lx-profile-lift .42s .13s cubic-bezier(.38,0,.25,1) both}
+ .lx-cast.lx-viewport-play .lx-detail:first-child{animation:lx-selector-lift .40s cubic-bezier(.38,0,.25,1) both}
+ .lx-cast.lx-viewport-play .lx-detail:last-child{animation:lx-cast-profile-in .41s .16s cubic-bezier(.38,0,.25,1) both}
+ .lx-pair.lx-viewport-play .lx-detail::after{
+  content:"";pointer-events:none;position:absolute;z-index:1;left:var(--cue-x,0);top:var(--cue-y,0);
+  width:var(--cue-w,0);height:var(--cue-h,0);border-radius:var(--cue-radius,999px);
+  outline:2px solid var(--cue-ink,transparent);outline-offset:2px;
+  opacity:0;animation:lx-action-cue .46s var(--cue-delay) ease-in-out both
+ }
+ @keyframes lx-hero-lift{0%,100%{transform:none}52%{transform:translateY(-5px) scale(1.015)}}
+ @keyframes lx-profile-lift{0%,100%{transform:none}54%{transform:translateY(-5px)}}
+ @keyframes lx-selector-lift{0%,100%{transform:rotate(-6deg)}53%{transform:translateY(-5px) rotate(-4deg)}}
+ @keyframes lx-cast-profile-in{0%{transform:translate(-5px,4px) rotate(4deg)}55%{transform:translate(1px,-4px) rotate(5deg)}100%{transform:rotate(6deg)}}
+ @keyframes lx-action-cue{0%,100%{opacity:0}40%,68%{opacity:.9}}
+}
+
+/* Use existing rendered interface states, not substitute UI, for the two beats. */
+.lx-hero-composing,.lx-cast-transition{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .lx-cast.lx-viewport-play .lx-detail .lx-cast-transition{
+  position:absolute;inset:0;display:block;width:100%;height:auto;pointer-events:none;
+  animation:lx-open-character .92s cubic-bezier(.39,0,.24,1) both;
+ }
+ @keyframes lx-open-character{
+  0%,13%,100%{opacity:0;clip-path:inset(19% 10% 24% round 8% / 5%)}
+  55%,71%{opacity:1;clip-path:inset(0 round 12% / 5.54%)}
+ }
+ @media(max-width:700px){
+  .lux-stage.lx-viewport-play picture > img{animation:none}
+  .lux-stage.lx-viewport-play .lx-hero-composing{
+   display:block;position:absolute;inset:65% 19% 5.2%;overflow:hidden;pointer-events:none;
+   background:#f7f7f7;border-radius:0 0 7px 7px;
+   animation:lx-compose-backdrop 1.22s ease-in-out both;
+  }
+  .lux-stage .lx-hero-composing img{
+   position:absolute;bottom:2%;left:2%;width:96%;height:auto;max-width:none;
+   border-radius:0;box-shadow:none;
+  }
+  .lx-hero-composing img:first-child{animation:lx-compose-one 1.22s ease-in-out both}
+  .lx-hero-composing img:last-child{animation:lx-compose-two 1.22s ease-in-out both}
+  @keyframes lx-compose-backdrop{0%,8%,100%{opacity:0}22%,85%{opacity:1}}
+  @keyframes lx-compose-one{0%,12%,62%,100%{opacity:0}24%,52%{opacity:1}}
+  @keyframes lx-compose-two{0%,54%,100%{opacity:0;clip-path:inset(43% 0 0)}71%,86%{opacity:1;clip-path:inset(0)}}
+ }
+}
+
+.lx-hero-picture{position:relative}
