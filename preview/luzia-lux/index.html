@@ -11,7 +11,7 @@
 <link rel="icon" href="../../img/favicon.ico">
 <link rel="stylesheet" href="../../assets/site.css?v=63d2e8c63c7c">
 <link rel="stylesheet" href="../../work/luzia-new-chat/assets/case.css?v=ddc1d02cf2fe">
-<link rel="stylesheet" href="assets/case.css?v=53b772de2488">
+<link rel="stylesheet" href="assets/case.css?v=d8871ce6bafb">
 <link rel="stylesheet" href="../../assets/related-cases.css?v=505c06df3ce0">
 <link rel="stylesheet" href="../../assets/devices.css?v=bd6c3461ccaf">
 <link rel="stylesheet" href="../../assets/theme-washed-blue.css?v=218dceae5271">
@@ -96,8 +96,34 @@
 <details class="lux-more"><summary><span class="lux-more__title">In context · Phone and web</span><span class="lux-more__count">2 screens</span></summary><div class="lux-more__body"><div class="lux-mixed">
 <figure class="lux-phone"><span class="device-mockup device-mockup--phone" style="--device-ratio:0.47064910"><span class="device-mockup__body"><span class="device-mockup__screen"><img src="assets/04-composer-four-lines-dark.webp?v=9fcd3e84ec79" alt="The composer in Dark with the keyboard open, with four lines of a long request" loading="lazy" class="device-mockup__image" width="786" height="1704" decoding="async"></span></span></span><figcaption>The composer at four lines<small>It grows upward, then scrolls</small></figcaption></figure>
 <figure class="lux-web"><span class="device-mockup device-mockup--tablet" style="--device-ratio:1.57766033"><span class="device-mockup__body"><span class="device-mockup__screen"><img src="assets/49-web-home-typing-light.webp?v=78a3a39734d2" alt="The web home with the sidebar open and the composer focused: no Talk and no mic, suggestions and &#x27;Or chat with&#x27; character heads below" loading="lazy" class="device-mockup__image" width="2880" height="1800" decoding="async"></span></span></span><figcaption><span>W2</span> · chat.luzia.com · No Talk, no mic</figcaption></figure></div></div></details></div></section>
-<section class="lx-cast"><div class="shell"><img src="assets/story/cr-1-dark.webp?v=a1a736a6d931" srcset="assets/story/cr-1-dark-sm.webp?v=0a5a7dfea2fd 393w, assets/story/cr-1-dark.webp?v=a1a736a6d931 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Luzia in the character selector" width="786" height="1704" loading="lazy" decoding="async"><div>
-<div class="lx-kicker">Characters · The starting point</div><h2>Choose a character.<br><em>Or make one.</em></h2><p>Pick a character and open their profile to see what they can help with. Creating your own expert starts with a different question. What would you like to learn?</p></div><img src="assets/story/cp-4-dark.webp?v=4feefd85e87f" srcset="assets/story/cp-4-dark-sm.webp?v=70464655cabc 393w, assets/story/cp-4-dark.webp?v=4feefd85e87f 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Luzia’s profile and conversation starters" width="786" height="1704" loading="lazy" decoding="async"></div></section>
+<section class="lx-cast"><div class="shell"><figure class="lx-cast-phone lx-cast-carousel" aria-label="Interactive character picker prototype"><div class="lx-cast-screen">
+<img class="lx-cast-poster" src="assets/story/cr-1-dark.webp?v=a1a736a6d931" alt="Luzia character selection" width="786" height="1704" loading="lazy" decoding="async">
+<div class="lx-cast-interactive" hidden>
+<div class="lx-card-deck" role="group" tabindex="0" aria-label="Character cards. Swipe or use the arrow keys to browse. Tap to flip.">
+<div class="lx-card-stack"></div>
+</div>
+<div class="lx-deck-dots" role="group" aria-label="Choose a character"></div>
+<p class="lx-deck-description" aria-live="polite"></p>
+<button type="button" class="lx-deck-cta">Talk to Luzia</button>
+</div></div><figcaption>Swipe the cards · Tap to turn</figcaption></figure><div>
+<div class="lx-kicker">Characters · The starting point</div><h2>Choose a character.<br><em>Or make one.</em></h2><p>Pick a character and open their profile to see what they can help with. Creating your own expert starts with a different question. What would you like to learn?</p></div><figure class="lx-cast-profile" data-profile-state="0" aria-label="Luzia character profile, scrollable design demo">
+  <div class="lx-profile-phone">
+    <div class="lx-profile-header" aria-hidden="true"></div>
+    <div class="lx-profile-scroll" tabindex="0" role="region" aria-label="Scroll Luzia’s profile">
+      <div class="lx-profile-state">
+        <img src="assets/story/cp-4-dark.webp?v=4feefd85e87f" width="786" height="1704" alt="Luzia’s profile and the Planning your day conversation starter" loading="lazy" decoding="async">
+      </div>
+      <div class="lx-profile-state">
+        <img src="assets/story/cp-5-dark.webp?v=ffe7e3a2b1b8" width="786" height="1704" alt="Luzia’s breakfast photo: Breakfast first, then we sort your day. Ideas when you’re stuck follows." loading="lazy" decoding="async">
+      </div>
+      <div class="lx-profile-state">
+        <img src="assets/story/cp-6-dark.webp?v=46bbf0271af5" width="786" height="1704" alt="Plans for your weekend. Luzia says, Okay, enough about me. What’s going on with you?" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="lx-profile-footer" aria-hidden="true"></div>
+  </div>
+  <figcaption class="lx-profile-caption">Scroll the profile · Original design states</figcaption>
+</figure></div></section>
 <section id="characters" class="lx-story" data-steps><div class="shell">
 <div class="lx-editor">
 <div class="lx-kicker">Custom Bestie · Design states</div><h2>Meet <em>Marina.</em></h2><p>“Music” leaves a lot open. “Learning guitar chords from zero” gives Marina a first lesson to teach. Follow the choices that turn a portrait into a conversation.</p>
@@ -111,21 +137,48 @@
 <figure hidden><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Creating Marina · Dark" ><img src="assets/story/cb-6a-dark.webp?v=bb9f635f335a" srcset="assets/story/cb-6a-dark-sm.webp?v=fd3c2704bd86 393w, assets/story/cb-6a-dark.webp?v=bb9f635f335a 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Creating Marina · dark" width="786" height="1704" loading="lazy" decoding="async"></button><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Creating Marina · Light" hidden><img src="assets/story/cb-6a-light.webp?v=8b7077660949" srcset="assets/story/cb-6a-light-sm.webp?v=e3441620f06c 393w, assets/story/cb-6a-light.webp?v=8b7077660949 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Creating Marina · light" width="786" height="1704" loading="lazy" decoding="async"></button><figcaption><b>05 / 07</b>The silhouette holds her place while she takes shape.</figcaption></figure>
 <figure hidden><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Marina’s new card · Dark" ><img src="assets/story/cb-7a-dark.webp?v=7ffd14dda8b6" srcset="assets/story/cb-7a-dark-sm.webp?v=abaa46384d19 393w, assets/story/cb-7a-dark.webp?v=7ffd14dda8b6 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Marina’s new card · dark" width="786" height="1704" loading="lazy" decoding="async"></button><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Marina’s new card · Light" hidden><img src="assets/story/cb-7a-light.webp?v=125dc0aa4e0c" srcset="assets/story/cb-7a-light-sm.webp?v=bf462eebfd0c 393w, assets/story/cb-7a-light.webp?v=125dc0aa4e0c 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Marina’s new card · light" width="786" height="1704" loading="lazy" decoding="async"></button><figcaption><b>06 / 07</b>Her portrait becomes a card you can keep.</figcaption></figure>
 <figure hidden><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="First chat with Marina · Dark" ><img src="assets/story/cb-8-dark.webp?v=232cad4967ef" srcset="assets/story/cb-8-dark-sm.webp?v=c882c5b8a590 393w, assets/story/cb-8-dark.webp?v=232cad4967ef 786w" sizes="(max-width: 600px) 72vw, 370px" alt="First chat with Marina · dark" width="786" height="1704" loading="lazy" decoding="async"></button><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="First chat with Marina · Light" hidden><img src="assets/story/cb-8-light.webp?v=354475db07fb" srcset="assets/story/cb-8-light-sm.webp?v=530aa91c55dc 393w, assets/story/cb-8-light.webp?v=354475db07fb 786w" sizes="(max-width: 600px) 72vw, 370px" alt="First chat with Marina · light" width="786" height="1704" loading="lazy" decoding="async"></button><figcaption><b>07 / 07</b>Her name follows you into the composer.</figcaption></figure></div></div></section>
-<section id="places" class="lx-story" data-steps><div class="shell">
+<section id="places" class="lx-story lx-map-story" aria-labelledby="lux-map-heading"><div class="shell">
 <div class="lx-editor">
-<div class="lx-kicker">Local search · Design states</div><h2>Where’s the <em>paella?</em></h2><p>A list is useful until distance matters. The same numbers link restaurant cards to pins, so you can move from the conversation to a full map without losing track.</p>
-<div class="lx-options" role="group" aria-label="Local search"><button type="button" aria-pressed="true">Results</button><button type="button" aria-pressed="false">More</button><button type="button" aria-pressed="false">Map</button><button type="button" aria-pressed="false">Select</button><button type="button" aria-pressed="false">Other place</button></div>
-<div class="lx-options lx-mode" role="group" aria-label="Colour scheme"><button type="button" aria-pressed="true">Light</button><button type="button" aria-pressed="false">Dark</button></div></div>
-<div class="lx-frame" aria-live="polite">
-<figure ><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Results in the conversation · Light" ><img src="assets/story/lr-1-light.webp?v=fc4fb51dd40c" srcset="assets/story/lr-1-light-sm.webp?v=3d9977d7c696 393w, assets/story/lr-1-light.webp?v=fc4fb51dd40c 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Results in the conversation · light" width="786" height="1704" loading="lazy" decoding="async"></button><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Results in the conversation · Dark" hidden><img src="assets/story/lr-1-dark.webp?v=59fd7e1ddcd2" srcset="assets/story/lr-1-dark-sm.webp?v=1bda8f684ccd 393w, assets/story/lr-1-dark.webp?v=59fd7e1ddcd2 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Results in the conversation · dark" width="786" height="1704" loading="lazy" decoding="async"></button><figcaption><b>01 / 05</b>A compact map keeps the answer inside the chat.</figcaption></figure>
-<figure hidden><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="View more results · Light" ><img src="assets/story/lr-2-light.webp?v=239ea48e7759" srcset="assets/story/lr-2-light-sm.webp?v=ff295689b1a3 393w, assets/story/lr-2-light.webp?v=239ea48e7759 786w" sizes="(max-width: 600px) 72vw, 370px" alt="View more results · light" width="786" height="1704" loading="lazy" decoding="async"></button><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="View more results · Dark" hidden><img src="assets/story/lr-2-dark.webp?v=9940b34e57be" srcset="assets/story/lr-2-dark-sm.webp?v=fa34b231f096 393w, assets/story/lr-2-dark.webp?v=9940b34e57be 786w" sizes="(max-width: 600px) 72vw, 370px" alt="View more results · dark" width="786" height="1704" loading="lazy" decoding="async"></button><figcaption><b>02 / 05</b>The last card opens the full set of eight places.</figcaption></figure>
-<figure hidden><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Full map with La Pepica selected · Light" ><img src="assets/story/lr-3-light.webp?v=51648592a5e8" srcset="assets/story/lr-3-light-sm.webp?v=6538b00b679d 393w, assets/story/lr-3-light.webp?v=51648592a5e8 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Full map with La Pepica selected · light" width="786" height="1704" loading="lazy" decoding="async"></button><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Full map with La Pepica selected · Dark" hidden><img src="assets/story/lr-3-dark.webp?v=360e979c37b5" srcset="assets/story/lr-3-dark-sm.webp?v=d8ed1959e2f0 393w, assets/story/lr-3-dark.webp?v=360e979c37b5 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Full map with La Pepica selected · dark" width="786" height="1704" loading="lazy" decoding="async"></button><figcaption><b>03 / 05</b>Pin 4 and the La Pepica card share a number.</figcaption></figure>
-<figure hidden><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Pin 7 · Casa Roberto · Light" ><img src="assets/story/lr-4-light.webp?v=412569cee3ce" srcset="assets/story/lr-4-light-sm.webp?v=1bd20c955aec 393w, assets/story/lr-4-light.webp?v=412569cee3ce 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Pin 7 · Casa Roberto · light" width="786" height="1704" loading="lazy" decoding="async"></button><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Pin 7 · Casa Roberto · Dark" hidden><img src="assets/story/lr-4-dark.webp?v=7fc4ee9c59be" srcset="assets/story/lr-4-dark-sm.webp?v=a30df81fff07 393w, assets/story/lr-4-dark.webp?v=7fc4ee9c59be 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Pin 7 · Casa Roberto · dark" width="786" height="1704" loading="lazy" decoding="async"></button><figcaption><b>04 / 05</b>Pin 7 brings Casa Roberto into focus.</figcaption></figure>
-<figure hidden><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Separate example · Los Gómez, Correos · Light" ><img src="assets/story/lr-5-light.webp?v=b816b4bc686c" srcset="assets/story/lr-5-light-sm.webp?v=762c19e079f6 393w, assets/story/lr-5-light.webp?v=b816b4bc686c 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Separate example · Los Gómez, Correos · light" width="786" height="1704" loading="lazy" decoding="async"></button><button type="button" class="lx-expand" aria-haspopup="dialog" data-title="Separate example · Los Gómez, Correos · Dark" hidden><img src="assets/story/lr-5-dark.webp?v=911ed7f91a53" srcset="assets/story/lr-5-dark-sm.webp?v=e642dc19193a 393w, assets/story/lr-5-dark.webp?v=911ed7f91a53 786w" sizes="(max-width: 600px) 72vw, 370px" alt="Separate example · Los Gómez, Correos · dark" width="786" height="1704" loading="lazy" decoding="async"></button><figcaption><b>05 / 05</b>A separate example. Los Gómez, Correos shows hours, photos and directions.</figcaption></figure></div></div></section>
+<div class="lx-kicker">Local search · Interactive prototype</div><h2 id="lux-map-heading">Where’s the <em>paella?</em></h2>
+<p>A list is useful until distance matters. The same numbers link restaurant cards to pins, so you can move from the conversation to a full map without losing track.</p>
+<p class="lx-map-guide" id="lux-map-guide">Try it in the phone: swipe the result cards, open the map, then tap a pin. Use the arrow keys to browse and Escape to go back.</p>
+<div class="lx-options lx-map-themes" role="group" aria-label="Local search colour scheme"><button type="button" data-map-theme="light" aria-pressed="true" aria-controls="lux-map-phone">Light</button><button type="button" data-map-theme="dark" aria-pressed="false" aria-controls="lux-map-phone">Dark</button></div>
+</div>
+<figure class="lx-map-frame" data-lux-map>
+<div class="lx-map-device" id="lux-map-phone" role="group" aria-label="Luzia local search demo" aria-describedby="lux-map-guide">
+<img class="lx-map-board" src="assets/story/lr-1-light.webp?v=fc4fb51dd40c" srcset="assets/story/lr-1-light-sm.webp?v=3d9977d7c696 393w, assets/story/lr-1-light.webp?v=fc4fb51dd40c 786w" sizes="(max-width: 600px) 82vw, 345px" width="786" height="1704" alt="Paella results within the chat, with a small map and numbered restaurant cards" loading="lazy" decoding="async" draggable="false">
+<div class="lx-map-controls"></div>
+</div>
+<figcaption class="lx-map-caption" role="status" aria-live="polite">Results in the conversation. Swipe the cards or tap the map’s expand button.</figcaption>
+</figure>
+</div></section>
 <section class="lx-time"><div class="shell">
-<div class="lx-reel"><div><h3>Waiting for <em>an image.</em></h3><p>The shimmering shape reserves space in the conversation. The finished image opens with its own actions.</p></div>
-<figure><img src="assets/36-image-making-light.webp?v=22c4b308a116" alt="Generating · In chat" width="786" height="1704" loading="lazy" decoding="async"><figcaption>Generating · In chat</figcaption></figure>
-<figure><img src="assets/38-your-image-light.webp?v=f1324bf5567f" alt="Result · Image viewer" width="786" height="1704" loading="lazy" decoding="async"><figcaption>Result · Image viewer</figcaption></figure></div>
+<div class="lx-reel lx-holo" data-holo-demo>
+  <div class="lx-holo-copy">
+    <h3>Waiting for <em>an image.</em></h3>
+    <p>The shimmering shape reserves space in the conversation. The finished image opens with its own actions.</p>
+    <button class="lx-holo-replay" type="button" aria-label="Replay image generation" hidden><span aria-hidden="true">↻</span> Replay</button>
+    <span class="lx-holo-sr" role="status" aria-live="polite"></span>
+  </div>
+  <figure>
+    <div class="lx-holo-device lx-holo-chat" aria-label="Generating image in chat">
+      <img class="lx-holo-poster" src="assets/36-image-making-light.webp?v=22c4b308a116" alt="Generating · In chat" width="786" height="1704" loading="lazy" decoding="async">
+      <img class="lx-holo-clean" src="assets/holo/holo-chat-clean.webp?v=e228d8c6a85f" alt="" width="786" height="1704" loading="lazy" aria-hidden="true">
+      <video class="lx-holo-motion" src="assets/holo/holo-generation-card.mp4?v=c82e9b4867c8" preload="metadata" playsinline muted aria-hidden="true" tabindex="-1"></video>
+      <img class="lx-holo-chat-photo" src="assets/holo/holo-viewer-art.webp?v=ecd857ab57ad" alt="" loading="lazy" aria-hidden="true">
+    </div>
+    <figcaption>Generating · In chat</figcaption>
+  </figure>
+  <figure>
+    <div class="lx-holo-device lx-holo-viewer" aria-label="Result in image viewer">
+      <img class="lx-holo-poster" src="assets/38-your-image-light.webp?v=f1324bf5567f" alt="Result · Image viewer" width="786" height="1704" loading="lazy" decoding="async">
+      <span class="lx-holo-viewer-mat" aria-hidden="true"></span>
+      <img class="lx-holo-viewer-photo" src="assets/holo/holo-viewer-art.webp?v=ecd857ab57ad" alt="" loading="lazy" aria-hidden="true">
+    </div>
+    <figcaption>Result · Image viewer</figcaption>
+  </figure>
+</div>
+
 <div class="lx-reel"><div><h3>Taking back <em>the floor.</em></h3><p>Tap the orb while Luzia speaks. The captions switch to your words and “Go ahead” confirms the handover.</p></div>
 <figure><img src="assets/12-talk-dark.webp?v=9cdbe4ba32ca" alt="Luzia speaking" width="786" height="1704" loading="lazy" decoding="async"><figcaption>Luzia speaking</figcaption></figure>
 <figure><img src="assets/82-talk-interrupt-dark.webp?v=0034ec01b6b2" alt="Interrupted · Your turn" width="786" height="1704" loading="lazy" decoding="async"><figcaption>Interrupted · Your turn</figcaption></figure></div></div></section>
@@ -409,7 +462,7 @@
       });
     });
     document.querySelectorAll('.lx-expand').forEach(t => t.addEventListener('click', () => open(t.querySelector('img'), t.dataset.title, t)));
-    document.querySelectorAll('.lx-pair img, .lx-cast img, .lx-reel img, .lx-demo img').forEach(img => {
+    document.querySelectorAll('.lx-pair img, .lx-reel:not(.lx-holo) img, .lx-demo img').forEach(img => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'lx-detail';
@@ -423,7 +476,7 @@
         if (reduceMotion.matches) return;
         entries.forEach(entry => {
           if (!entry.isIntersecting || entry.intersectionRatio < .50) return;
-          const feature = entry.target.closest('.lux-stage,.lx-pair,.lx-cast');
+          const feature = entry.target.closest('.lux-stage,.lx-pair');
           const shots = Array.from(feature.querySelectorAll('img'));
           // Decode only the already visible or adjacent images before their reveal.
           Promise.allSettled(shots.map(shot => shot.decode())).then(() => {
@@ -456,17 +509,6 @@
                   }
                 });
               } else {
-                if (feature.matches('.lx-cast')) {
-                  const selector = feature.querySelector('.lx-detail:first-child');
-                  const profile = feature.querySelector('.lx-detail:last-child img');
-                  const frame = new Image();
-                  frame.className = 'lx-cast-transition';
-                  frame.alt = '';
-                  frame.setAttribute('aria-hidden','true');
-                  frame.src = profile.currentSrc || profile.src;
-                  selector.append(frame);
-                  setTimeout(() => frame.remove(), 950);
-                }
                 feature.classList.add('lx-viewport-play');
               }
               entrances.unobserve(entry.target);
@@ -474,9 +516,9 @@
           });
         });
       }, {threshold:.50});
-      document.querySelectorAll('.lux-stage picture,.lx-pair figure:first-child,.lx-cast .lx-detail:first-child').forEach(target => entrances.observe(target));
+      document.querySelectorAll('.lux-stage picture,.lx-pair figure:first-child').forEach(target => entrances.observe(target));
     }
-    document.querySelectorAll('.lx-story').forEach(section => {
+    document.querySelectorAll('.lx-story[data-steps]').forEach(section => {
       const buttons = Array.from(section.querySelectorAll('.lx-options:not(.lx-mode) button'));
       const pager = document.createElement('div');
       pager.className = 'lx-pager';
@@ -503,6 +545,10 @@
       buttons.forEach(button => observer.observe(button, {attributes:true, attributeFilter:['aria-pressed']}));
     });
 </script>
+<script src="assets/cast-interactions.js?v=94662a4653f3" defer></script>
+<script src="assets/local-search.js?v=0892b9d7011e" defer></script>
+<script src="assets/profile-scroll.js?v=dc19360e53f7" defer></script>
+<script src="assets/holo-interactions.js?v=b47a52490ec7" defer></script>
 <script src="../../assets/analytics.js?v=b4cbfaaaac97" data-measurement-id="G-DS56DW9VLF" data-site-url="https://felipecaroe.github.io/portfolio/" defer></script>
 <script src="../../assets/site.js?v=42f204a47334" defer></script>
 </body>
