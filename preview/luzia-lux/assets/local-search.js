@@ -221,7 +221,7 @@
       const [next,delay]=sequence[cursor];cursor=(cursor+1)%sequence.length;
       go(next);
       return delay;
-    },{interaction:phone,onTakeover:()=>status.setAttribute('aria-live','polite')});
+    },{interaction:phone,onTakeover:()=>status.setAttribute('aria-live','polite'),onResume:()=>status.setAttribute('aria-live','off')});
     modeButtons.forEach(b=>b.addEventListener('click',()=>demo?.takeover(),{capture:true}));
   });
 })();

@@ -78,13 +78,12 @@
   deck.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Enter',' '].includes(e.key)||e.target!==deck)return;e.preventDefault();interact();if(e.key==='ArrowLeft')go(mod(index-1),1);else if(e.key==='ArrowRight')go(mod(index+1),-1);else turn()});
   cta.addEventListener('click',()=>{interact();if(index===0){const target=document.querySelector('.lx-cast-profile');if(target){target.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'});return}}turn()});
   layout();ui.hidden=false;
-  // Cycle through the cast in view; a touch or keyboard focus stops the film and gives control.
+  // Loop the cast in sequence. Actual card interaction takes temporary priority.
   desc.setAttribute('aria-live','off');
-  const sequence=[1,2,0];let cursor=0;
   window.luxMotionFirst?.(deck,()=>{
-    if(busy)return 300;
-    go(sequence[cursor],sequence[cursor]===0?1:-1);
-    cursor=(cursor+1)%sequence.length;
-    return cursor===0?2600:1350;
-  },{interaction:panel,onTakeover:()=>{interact();desc.setAttribute('aria-live','polite')}});
+    if(busy||touch)return 300;
+    if(cards[index].dataset.flipped==='true')turn();
+    go(mod(index+1),-1);
+    return index===cards.length-1?2600:1550;
+  },{interaction:panel,onTakeover:()=>{interact();desc.setAttribute('aria-live','polite')},onResume:()=>desc.setAttribute('aria-live','off')});
 })();
