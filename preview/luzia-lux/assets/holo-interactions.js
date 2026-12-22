@@ -33,14 +33,13 @@
   }
   motion.addEventListener('ended',()=>finish(revision));
   replay.hidden=reduce.matches;
-  replay.addEventListener('click',play);
-  if('IntersectionObserver' in window){
-    const obs=new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting&&active){reset();return;}
-      if(entry.intersectionRatio>=.45&&!ran&&!reduce.matches&&!document.hidden)play();
-    },{threshold:[0,.45]});
-    obs.observe(block);
-  }
+  // Play the paired scenes again after a quiet hold whenever the first phone is visible.
+  status.setAttribute('aria-live','off');
+  const demo = window.luxMotionFirst?.(block,()=>{
+    if(active)return 750;
+    play();return 8000;
+  },{interaction:block,onPause:()=>{if(active)reset()},onTakeover:()=>status.setAttribute('aria-live','polite')});
+  replay.addEventListener('click',()=>{demo?.takeover();play()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)reset()});
   reduce.addEventListener?.('change',()=>{reset();replay.hidden=reduce.matches;});
 })();

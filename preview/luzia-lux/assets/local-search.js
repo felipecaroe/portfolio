@@ -212,23 +212,16 @@
       if(next) { e.preventDefault(); go(next,next===1?'pager':next===2?'more':'pin'+(next===3?4:7)); }
     });
     phone.dataset.theme=theme; phone.dataset.state=state; controlsFor();
-    // One short demo of the real linked flow, only while the phone is in view.
-    // Once a visitor takes control, no automatic transition runs again.
-    let demoTimers=[], demoShown=false, demoTouched=false;
-    const stopDemo=()=>{demoTouched=true;demoTimers.forEach(clearTimeout);demoTimers=[]};
-    phone.addEventListener('pointerdown',stopDemo,{passive:true});
-    phone.addEventListener('keydown',stopDemo);
-    modeButtons.forEach(b=>b.addEventListener('click',stopDemo));
-    reduce.addEventListener?.('change',()=>{if(reduce.matches)stopDemo()});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden&&demoShown)stopDemo()});
-    if ('IntersectionObserver' in window) {
-      const auto=new IntersectionObserver(([entry])=>{
-        if(entry.intersectionRatio>=.65&&!demoShown&&!demoTouched&&!reduce.matches&&!document.hidden) {
-          demoShown=true;
-          for(const [ms,next] of [[700,2],[1750,3],[2900,4]])demoTimers.push(setTimeout(()=>{if(!demoTouched&&!document.hidden)go(next)},ms));
-        } else if(!entry.isIntersecting&&demoShown)stopDemo();
-      },{threshold:[0,.65]});
-      auto.observe(phone);
-    }
+    // Let the cards and linked map tell the story without requiring a click.
+    let cursor=0;
+    const sequence=[[2,1250],[3,1450],[4,1450],[1,1050],[5,1500],[1,2900]];
+    status.setAttribute('aria-live','off');
+    const demo=window.luxMotionFirst?.(phone,()=>{
+      if(running)return 250;
+      const [next,delay]=sequence[cursor];cursor=(cursor+1)%sequence.length;
+      go(next);
+      return delay;
+    },{interaction:phone,onTakeover:()=>status.setAttribute('aria-live','polite')});
+    modeButtons.forEach(b=>b.addEventListener('click',()=>demo?.takeover(),{capture:true}));
   });
 })();

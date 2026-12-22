@@ -535,3 +535,7 @@ body:has(.lux-stage) .viewport-blur{display:none}
 .lx-holo-replay:disabled{opacity:.55;cursor:default}
 .lx-holo-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.lx-holo .lx-holo-motion,.lx-holo .lx-holo-clean,.lx-holo .lx-holo-chat-photo,.lx-holo .lx-holo-viewer-mat,.lx-holo .lx-holo-viewer-photo,.lx-holo .lx-holo-replay{display:none!important}}
+/* One unobtrusive accessibility control for all automatic showcases. */
+.lx-motion-toggle{border:0;background:transparent;color:inherit;font:inherit;font-size:.82em;cursor:pointer;padding:7px 0;text-decoration:underline;text-underline-offset:3px;opacity:.72}
+.lx-motion-toggle:hover,.lx-motion-toggle:focus-visible{opacity:1}
+.lx-motion-toggle[hidden]{display:none}
