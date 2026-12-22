@@ -44,7 +44,7 @@
     },{threshold:Array.from({length:21},(_,i)=>i/20)});
     observer.observe(target);
     for(const event of ['pointerdown','keydown','wheel','focusin'])
-      interaction.addEventListener(event,takeover,{passive:true,capture:true});
+      interaction?.addEventListener(event,takeover,{passive:true,capture:true});
     const c = {refresh,takeover};
     controllers.push(c);
     return c;
