@@ -775,5 +775,168 @@
       852,
       1846
     ]
+  },
+  "work/luzia-lux/assets/24-before-chat-home.webp": {
+    "size": [
+      880,
+      1912
+    ],
+    "bounds": [
+      0,
+      0,
+      880,
+      1912
+    ]
+  },
+  "work/luzia-lux/assets/32-before-side-menu.webp": {
+    "size": [
+      786,
+      1704
+    ],
+    "bounds": [
+      0,
+      0,
+      786,
+      1704
+    ]
+  },
+  "work/luzia-lux/assets/19-sign-in-dark.webp": {
+    "size": [
+      786,
+      1704
+    ],
+    "bounds": [
+      0,
+      0,
+      786,
+      1704
+    ]
+  },
+  "work/luzia-lux/assets/22-delete-messages-light.webp": {
+    "size": [
+      786,
+      1704
+    ],
+    "bounds": [
+      0,
+      0,
+      786,
+      1704
+    ]
+  },
+  "work/luzia-lux/assets/12-talk-dark.webp": {
+    "size": [
+      786,
+      1704
+    ],
+    "bounds": [
+      0,
+      0,
+      786,
+      1704
+    ]
+  },
+  "work/luzia-lux/assets/11-talk-android-light.webp": {
+    "size": [
+      720,
+      1600
+    ],
+    "bounds": [
+      0,
+      0,
+      720,
+      1600
+    ]
+  },
+  "work/luzia-lux/assets/13-luzia-plus-welcome-light.webp": {
+    "size": [
+      786,
+      1704
+    ],
+    "bounds": [
+      0,
+      0,
+      786,
+      1704
+    ]
+  },
+  "work/luzia-lux/assets/34-answer-dark.webp": {
+    "size": [
+      786,
+      1704
+    ],
+    "bounds": [
+      0,
+      0,
+      786,
+      1704
+    ]
+  },
+  "work/luzia-lux/assets/42-web-chat-dark.webp": {
+    "size": [
+      2880,
+      1800
+    ],
+    "bounds": [
+      0,
+      0,
+      2880,
+      1800
+    ]
+  },
+  "work/luzia-lux/assets/47-mobile-web-home-light.webp": {
+    "size": [
+      786,
+      1704
+    ],
+    "bounds": [
+      0,
+      0,
+      786,
+      1704
+    ]
+  },
+  "work/luzia-lux/assets/28-before-math.webp": {
+    "size": [
+      786,
+      1704
+    ],
+    "bounds": [
+      0,
+      0,
+      786,
+      1704
+    ]
+  },
+  "work/luzia-lux/assets/01-chat-home-light.webp": {
+    "size": [
+      786,
+      1704
+    ],
+    "bounds": [
+      0,
+      0,
+      786,
+      1704
+    ]
+  },
+  "work/luzia-lux/assets/40-web-home-light.webp": {
+    "size": [
+      2880,
+      1800
+    ],
+    "bounds": [
+      0,
+      0,
+      2880,
+      1800
+    ]
+  },
+  "work/luzia-lux/assets/lux-hero-balanced.webp": {
+    "size": [
+      2400,
+      1333
+    ],
+    "shadow": true
   }
 }

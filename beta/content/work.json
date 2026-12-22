@@ -1,5 +1,28 @@
 [
   {
+    "href": "work/luzia-lux/",
+    "title": "Luzia \u00b7 LUX",
+    "description": "I led the redesign of an AI assistant used by 85M+ people worldwide. One design system for iOS, Android and web.",
+    "tags": [
+      "Flagship \u00b7 AI product",
+      "Design system"
+    ],
+    "classes": "work-card work-card--flagship",
+    "image": {
+      "src": "work/luzia-lux/assets/lux-hero-balanced.webp",
+      "alt": "Luzia across Android, web and iOS in the new design system",
+      "width": "2400",
+      "height": "1333",
+      "loading": "lazy"
+    },
+    "device": "composition",
+    "featured_mobile": {
+      "src": "work/luzia-lux/assets/01-chat-home-light.webp",
+      "width": "786",
+      "height": "1704"
+    }
+  },
+  {
     "href": "work/luzia-new-chat/",
     "title": "Luzia \u00b7 New chat",
     "description": "A chat-first release with a redesigned composer and thread history. Includes a separate voice prototype.",

@@ -11,6 +11,14 @@ BASE=MANIFEST['base_url'].replace('/beta/','/')
 PAGES={p['path'] for p in MANIFEST['pages'] if p['path'] not in {'cases/drafts/index.html','cases/drafts/mi-mundo/index.html'}}
 FORBIDDEN={'reviews','templates','scripts','content'}
 queue=list(PAGES);seen=set();missing=[]
+# Explicit assets requested by deployed JavaScript rather than static HTML.
+for page in MANIFEST['pages']:
+    if page['path'] not in PAGES: continue
+    for relative in page.get('runtime_assets', []):
+        target=(ROOT/relative).resolve()
+        if not target.is_file() or ROOT not in target.parents:
+            raise SystemExit('Missing or invalid runtime asset: '+relative)
+        queue.append(str(target.relative_to(ROOT)))
 class References(HTMLParser):
     def __init__(self):super().__init__();self.refs=[]
     def handle_starttag(self,tag,attrs):

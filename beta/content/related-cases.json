@@ -1,7 +1,11 @@
 {
   "work/luzia-new-chat/index.html": {
-    "description": "Related Luzia work, from learning and discovery to a broader web surface.",
+    "description": "See how the chat-first release evolved into LUX, alongside learning and service discovery.",
     "cases": [
+      {
+        "href": "work/luzia-lux/",
+        "reason": "AI \u00b7 Design system and redesign"
+      },
       {
         "href": "cases/drafts/enem/",
         "reason": "AI \u00b7 Learning"
@@ -9,10 +13,6 @@
       {
         "href": "cases/drafts/services-hub/",
         "reason": "AI \u00b7 Service design"
-      },
-      {
-        "href": "cases/drafts/webapp/",
-        "reason": "AI \u00b7 Web product"
       }
     ]
   },
@@ -251,6 +251,23 @@
       {
         "href": "work/ipiranga.html",
         "reason": "Membership \u00b7 Connected services"
+      }
+    ]
+  },
+  "work/luzia-lux/index.html": {
+    "description": "More Luzia work: the chat-first release, the web app and learning.",
+    "cases": [
+      {
+        "href": "work/luzia-new-chat/",
+        "reason": "AI \u00b7 Chat-first product"
+      },
+      {
+        "href": "cases/drafts/webapp/",
+        "reason": "AI \u00b7 Web product"
+      },
+      {
+        "href": "cases/drafts/enem/",
+        "reason": "AI \u00b7 Learning"
       }
     ]
   }

@@ -586,3 +586,19 @@ body:has(.webapp-capture) .draft-case-gallery{grid-template-columns:minmax(0,1fr
 .invisi-research-signals .invisi-research-signals__note{grid-column:1/-1}
 .invisi-research-signals .invisi-research-signals__note b{font:600 10px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
 @media(max-width:700px){.invisi-research-signals{gap:8px;margin-top:18px}.invisi-research-signals article{padding:12px}.invisi-research-signals article strong{font-size:22px}.invisi-research-signals article span{font-size:10px}}
+
+/* The flagship is the lead case, with a responsive cross-platform composition. */
+.work-card--flagship{grid-column:1/-1}
+.work-card--flagship .work-image{aspect-ratio:2.08;background:radial-gradient(ellipse at 42% 25%,#e0e7fd,transparent 65%),linear-gradient(148deg,#e5e9f8,#f2d4c3)}
+.work-card--flagship .work-featured-visual{display:block;position:absolute;inset:0;min-width:0;min-height:0}
+.work-card--flagship .work-featured-visual img{display:block;position:absolute;inset:5% 6%;width:88%;height:90%;max-width:100%;max-height:100%;object-fit:contain;filter:none;transition:transform .35s ease}
+.work-card--flagship:hover .work-featured-visual img,.work-card--flagship:focus-visible .work-featured-visual img{transform:scale(1.015)}
+.work-card--flagship .work-details h3{font-size:clamp(27px,3vw,42px);line-height:1.04}
+.work-card--flagship .work-details p{font-size:clamp(15px,1.3vw,18px);max-width:72ch;line-height:1.5}
+@media(max-width:700px){
+ .work-card--flagship .work-image{aspect-ratio:1.14}
+ .work-card--flagship .work-featured-visual img{inset:auto;left:50%;top:55%;width:auto;height:80%;max-height:80%;aspect-ratio:786/1704;border-radius:12%/5.54%;box-shadow:0 12px 30px #222f3e35,0 0 0 3px #191920;transform:translate(-50%,-50%)}
+ .work-card--flagship:hover .work-featured-visual img,.work-card--flagship:focus-visible .work-featured-visual img{transform:translate(-50%,-50%) scale(1.015)}
+}
+@media(prefers-reduced-motion:reduce){.work-card--flagship .work-featured-visual img{transition:none}.work-card--flagship:hover .work-featured-visual img,.work-card--flagship:focus-visible .work-featured-visual img{transform:none}}
+@media(prefers-reduced-motion:reduce) and (max-width:700px){.work-card--flagship .work-featured-visual img,.work-card--flagship:hover .work-featured-visual img,.work-card--flagship:focus-visible .work-featured-visual img{transform:translate(-50%,-50%)}}
