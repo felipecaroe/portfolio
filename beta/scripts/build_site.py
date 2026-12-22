@@ -31,6 +31,8 @@ def head(page, prefix):
     canonical = MANIFEST["base_url"] + canonical_path
     title = escape(page["title"], quote=True)
     description = escape(page["description"], quote=True)
+    og_image = escape(page.get("og_image", "img/og-portfolio-blue-portrait.png"), quote=True)
+    og_alt = escape(page.get("og_image_alt", "Felipe Amorim. Senior product design. AI expertise. Madrid / Europe."), quote=True)
     styles = ["assets/site.css", *page["styles"]]
     if path in RELATED_CASES:
         styles.append("assets/related-cases.css")
@@ -61,14 +63,14 @@ def head(page, prefix):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{MANIFEST["base_url"]}img/og-portfolio-blue-portrait.png">
-<meta property="og:image:alt" content="Felipe Amorim. Senior product design. AI expertise. Madrid / Europe.">
+<meta property="og:image" content="{MANIFEST["base_url"]}{og_image}">
+<meta property="og:image:alt" content="{og_alt}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{MANIFEST["base_url"]}img/og-portfolio-blue-portrait.png">
-<meta name="twitter:image:alt" content="Felipe Amorim. Senior product design. AI expertise. Madrid / Europe.">
+<meta name="twitter:image" content="{MANIFEST["base_url"]}{og_image}">
+<meta name="twitter:image:alt" content="{og_alt}">
 <script type="application/ld+json">{schema}</script>'''
 
 
@@ -145,6 +147,15 @@ def work_cards(prefix, selected=None):
     arrow = '<svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg>'
     for card in cards:
         visual = work_preview(card, prefix)
+        if card.get("featured_mobile"):
+            mobile = card["featured_mobile"]
+            image = card["image"]
+            visual = (
+                f'<picture class="work-featured-visual">'
+                f'<source media="(max-width:700px)" srcset="{prefix}{mobile["src"]}" width="{mobile["width"]}" height="{mobile["height"]}">'
+                f'<img src="{prefix}{image["src"]}" width="{image["width"]}" height="{image["height"]}" alt="{escape(image["alt"], quote=True)}" loading="lazy" decoding="async">'
+                '</picture>'
+            )
         tags = ''.join(f'<span>{escape(tag)}</span>' for tag in card["tags"])
         result.append(f'<a class="{card["classes"]}" href="{prefix}{card["href"]}"><div class="work-image work-image--device">{visual}<div class="work-image__tags">{tags}</div></div><div class="work-details"><div><h3>{escape(card["title"])}</h3><p>{escape(card["description"])}</p></div><span class="arrow" aria-hidden="true">{arrow}</span></div></a>')
     return '\n'.join(result)
@@ -240,7 +251,7 @@ def build(page):
     output = template.replace("{{SITE_HEAD}}", head(page, prefix)).replace("{{SITE_HEADER}}", header)
     output = output.replace("{{SITE_FOOTER}}", footer).replace("{{SITE_SCRIPT}}", "\n".join(scripts))
     output = output.replace("{{WORK_CARDS}}", work_cards(prefix))
-    output = output.replace("{{HOME_CARDS}}", work_cards(prefix, {"work/luzia-new-chat/", "work/atletico-de-madrid.html", "cases/drafts/services-hub/", "work/pizza-hut.html"}))
+    output = output.replace("{{HOME_CARDS}}", work_cards(prefix, {"work/luzia-lux/", "work/luzia-new-chat/", "work/atletico-de-madrid.html", "cases/drafts/services-hub/", "work/pizza-hut.html"}))
     related = related_cases(page, prefix)
     if related:
         closing_marker = '<section class="closing">' if path == "work/luzia-new-chat/index.html" else '<section class="case-close section">'

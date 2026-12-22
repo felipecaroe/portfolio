@@ -536,6 +536,31 @@
       ]
     },
     {
+      "path": "work/luzia-lux/index.html",
+      "title": "Luzia · LUX — AI product redesign and design system | Felipe Amorim",
+      "description": "A new interaction language for AI: Felipe Amorim led the Luzia redesign and built LUX, a shared design system for iOS, Android and web.",
+      "section": "work",
+      "compact_footer": true,
+      "styles": [
+        "work/luzia-new-chat/assets/case.css",
+        "work/luzia-lux/assets/case.css"
+      ],
+      "schema": [],
+      "og_image": "work/luzia-lux/assets/flagship/og-cover.png",
+      "og_image_alt": "LUX, the Luzia redesign across Android, web and iOS, designed by Felipe Amorim.",
+      "runtime_assets": [
+        "work/luzia-lux/assets/cast/chef.webp",
+        "work/luzia-lux/assets/cast/friend.webp",
+        "work/luzia-lux/assets/cast/languages.webp",
+        "work/luzia-lux/assets/cast/legal.webp",
+        "work/luzia-lux/assets/cast/luzia.webp",
+        "work/luzia-lux/assets/cast/professor.webp",
+        "work/luzia-lux/assets/cast/trainer.webp",
+        "work/luzia-lux/assets/story/composer-1-line.webp",
+        "work/luzia-lux/assets/story/composer-2-lines.webp"
+      ]
+    },
+    {
       "path": "work/luzia-new-chat/index.html",
       "title": "Luzia · New chat | Felipe Amorim",
       "description": "Luzia New Chat: product strategy and interaction design for a chat-first experience, with a separate voice-first exploration informed by Brazilian usage signals.",
