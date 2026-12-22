@@ -78,6 +78,13 @@
   deck.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Enter',' '].includes(e.key)||e.target!==deck)return;e.preventDefault();interact();if(e.key==='ArrowLeft')go(mod(index-1),1);else if(e.key==='ArrowRight')go(mod(index+1),-1);else turn()});
   cta.addEventListener('click',()=>{interact();if(index===0){const target=document.querySelector('.lx-cast-profile');if(target){target.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'});return}}turn()});
   layout();ui.hidden=false;
-  // Demonstrate one authentic swipe when in view, then leave control to the visitor.
-  if('IntersectionObserver' in window){const obs=new IntersectionObserver(([entry])=>{if(entry.intersectionRatio>=.65&&!didAuto&&!userUsed&&!reduce.matches){didAuto=true;autoTimer=setTimeout(()=>{if(!userUsed&&!document.hidden){go(mod(index+1),-1);autoTimer=setTimeout(()=>{if(!userUsed&&!document.hidden&&index===1)go(0,1)},1300)}},750)}else if(!entry.isIntersecting)clearTimeout(autoTimer)},{threshold:[0,.65]});obs.observe(deck)}
+  // Cycle through the cast in view; a touch or keyboard focus stops the film and gives control.
+  desc.setAttribute('aria-live','off');
+  const sequence=[1,2,0];let cursor=0;
+  window.luxMotionFirst?.(deck,()=>{
+    if(busy)return 300;
+    go(sequence[cursor],sequence[cursor]===0?1:-1);
+    cursor=(cursor+1)%sequence.length;
+    return cursor===0?2600:1350;
+  },{interaction:panel,onTakeover:()=>{interact();desc.setAttribute('aria-live','polite')}});
 })();
