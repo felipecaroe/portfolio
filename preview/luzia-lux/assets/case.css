@@ -293,3 +293,28 @@ body:has(.lux-stage) .viewport-blur{display:none}
 .lx-frame figure:not([hidden]) .lx-expand:not([hidden]),.lx-demo figure:not([hidden]) img{animation:lx-in .28s ease-out}
 @keyframes lx-in{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
+
+/* Separate the earlier New Chat release from the subsequent LUX redesign. */
+.lx-history{display:grid;grid-template-columns:1.42fr 1fr;gap:12px;align-items:stretch;margin:32px 0 52px;padding:0;background:none;border-radius:0}
+.lx-history>article{border:1px solid #cbd6e3;border-radius:16px;padding:clamp(24px,3vw,48px)}
+.lx-history__previous{display:grid;grid-template-columns:minmax(0,1fr) clamp(90px,11vw,151px);gap:clamp(20px,3vw,42px);align-items:center;background:#edf1f5}
+.lx-history__next{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#e1edf9,#f4f6fb)}
+.lx-history h2{font-size:clamp(32px,3vw,51px);line-height:1.08;letter-spacing:-.04em}
+.lx-history .lx-kicker{font-size:11px;letter-spacing:.085em}
+.lx-history__archive{margin:0;text-align:center;min-width:0}
+.lx-history__archive img{float:none;display:block;width:100%;max-width:151px;height:auto;margin:0 auto;border-radius:11%/5%;box-shadow:0 0 0 2px #1c2633,0 12px 30px #172a3e18}
+.lx-history__archive figcaption{font-size:11px;line-height:1.5;letter-spacing:0;margin-top:12px;color:#516174}
+.lx-history__archive figcaption strong{font-weight:600;color:#26394e}
+.lx-history:after{display:none;content:none}
+@media(max-width:850px){
+ .lx-history{grid-template-columns:1fr;gap:12px}
+ .lx-history h2{font-size:clamp(30px,5.5vw,43px)}
+ .lx-history__previous{grid-template-columns:minmax(0,1fr) minmax(88px,120px);gap:22px}
+}
+@media(max-width:460px){
+ .lx-history>article{padding:24px 20px}
+ .lx-history__previous{grid-template-columns:1fr;gap:25px}
+ .lx-history__archive{border-top:1px solid #ccdae8;padding-top:22px;display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center;gap:20px;text-align:left}
+ .lx-history__archive img{width:94px;max-width:94px}
+ .lx-history__archive figcaption{margin:0;font-size:13px}
+}
