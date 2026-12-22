@@ -13,6 +13,7 @@ on:
       - 'beta/work/**'
       - 'beta/*.html'
       - 'alpak/**'
+      - 'preview/luzia-lux/**'
       - 'beta/site.json'
       - 'beta/scripts/build_site.py'
       - 'beta/scripts/audit_site.py'
@@ -47,6 +48,10 @@ jobs:
         run: |
           mkdir -p .release/public/alpak
           cp -R alpak/. .release/public/alpak/
+      - name: Include unlisted Luzia case preview
+        run: |
+          mkdir -p .release/public/preview/luzia-lux
+          cp -R preview/luzia-lux/. .release/public/preview/luzia-lux/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
