@@ -496,23 +496,34 @@ body:has(.lux-stage) .viewport-blur{display:none}
 
 #places .lx-map-caption{color:#142b36}
 
-/* Luzia profile: native scrolling between original CP.4, CP.5 and CP.6 Figma states. */
-.lx-cast .lx-cast-profile{--lx-profile-start:url("story/cp-4-dark.webp");--lx-profile-middle:url("story/cp-5-dark.webp");--lx-profile-end:url("story/cp-6-dark.webp");--lx-profile-top:14%;--lx-profile-bottom:12%;width:100%;margin:0;min-width:0}
-.lx-profile-phone{position:relative;isolation:isolate;width:100%;aspect-ratio:786/1704;border-radius:12% / 5.54%;overflow:hidden;background:#17181b;box-shadow:0 22px 50px #0b152641,0 0 0 3px #171a20;transform:rotate(6deg)}
-.lx-profile-header,.lx-profile-footer{position:absolute;z-index:2;inset-inline:0;background-image:var(--lx-profile-start);background-repeat:no-repeat;pointer-events:none}
-.lx-profile-header{top:0;height:var(--lx-profile-top);background-size:100% 714.286%;background-position:center top}
-.lx-profile-footer{bottom:0;height:var(--lx-profile-bottom);background-size:100% 833.333%;background-position:center bottom}
-.lx-cast-profile[data-profile-state="1"] :is(.lx-profile-header,.lx-profile-footer){background-image:var(--lx-profile-middle)}
-.lx-cast-profile[data-profile-state="2"] :is(.lx-profile-header,.lx-profile-footer){background-image:var(--lx-profile-end)}
-.lx-profile-scroll{position:absolute;z-index:1;inset:var(--lx-profile-top) 0 var(--lx-profile-bottom);overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y proximity;scrollbar-width:none;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+/* Continuous Figma profile: original hero and content scroll under live glass. */
+.lx-cast .lx-cast-profile{width:100%;margin:0;min-width:0}
+.lx-profile-phone{position:relative;isolation:isolate;width:100%;aspect-ratio:786/1704;border-radius:12% / 5.54%;overflow:hidden;background:#17181b;box-shadow:0 22px 50px #0b152641,0 0 0 3px #171a20;transform:rotate(6deg);--lx-profile-scroll-fade:0}
+.lx-profile-scroll{position:absolute;z-index:1;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .lx-profile-scroll::-webkit-scrollbar{display:none}
 .lx-profile-scroll:focus-visible{outline:2px solid #ffc6a6;outline-offset:-3px}
-.lx-profile-state{position:relative;height:100%;overflow:hidden;scroll-snap-align:start}
-#main .lx-cast .lx-profile-state img{position:absolute;display:block;width:100%;height:auto;max-height:none;top:-18.9189%;margin:0;border-radius:0;box-shadow:none}
+#main .lx-cast .lx-profile-content{display:block;width:100%;height:auto;max-height:none;margin:0;border-radius:0;box-shadow:none;user-select:none;-webkit-user-drag:none}
+/* A synchronized frosted copy of the exact artwork is masked progressively.
+   Separating the mask and blur avoids hard blur seams on transformed Safari/Chrome layers. */
+.lx-profile-top-fade,.lx-profile-bottom-fade{position:absolute;inset-inline:0;pointer-events:none;z-index:2;overflow:hidden;background:#17181b}
+.lx-profile-top-fade{top:0;height:19%;mask-image:linear-gradient(to bottom,#000 20%,rgba(0,0,0,.84) 36%,rgba(0,0,0,.5) 57%,rgba(0,0,0,.14) 78%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 20%,rgba(0,0,0,.84) 36%,rgba(0,0,0,.5) 57%,rgba(0,0,0,.14) 78%,transparent 100%);opacity:var(--lx-profile-scroll-fade)}
+.lx-profile-bottom-fade{bottom:0;height:17%;mask-image:linear-gradient(to top,#000 24%,rgba(0,0,0,.83) 45%,rgba(0,0,0,.45) 64%,rgba(0,0,0,.1) 84%,transparent 100%);-webkit-mask-image:linear-gradient(to top,#000 24%,rgba(0,0,0,.83) 45%,rgba(0,0,0,.45) 64%,rgba(0,0,0,.1) 84%,transparent 100%)}
+#main .lx-cast :is(.lx-profile-top-fade,.lx-profile-bottom-fade) img{position:absolute;display:block;width:100%;height:auto;max-height:none;left:0;top:0;margin:0;border-radius:0;box-shadow:none;transform:translateY(calc(-1 * var(--lx-profile-scroll-y,0px)));pointer-events:none}
+#main .lx-cast .lx-profile-bottom-fade img{top:calc(-1 * var(--lx-profile-bottom-origin,0px))}
+.lx-profile-top-fade::after,.lx-profile-bottom-fade::after{content:"";position:absolute;inset:0;pointer-events:none}
+.lx-profile-top-fade::after{background:linear-gradient(to bottom,rgba(23,24,27,.56),rgba(23,24,27,.13))}
+.lx-profile-bottom-fade::after{background:linear-gradient(to top,rgba(23,24,27,.7),rgba(23,24,27,.08))}
+#main .lx-cast :is(.lx-profile-top-controls,.lx-profile-cta,.lx-profile-home){position:absolute;display:block;height:auto;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;pointer-events:none;user-select:none;z-index:3}
+#main .lx-cast .lx-profile-top-controls{top:0;left:0;width:100%}
+#main .lx-cast .lx-profile-cta{left:1.5267%;width:96.9466%;bottom:3.99%;transition:opacity .16s ease}
+#main .lx-cast .lx-profile-cta-end{opacity:0}
+.lx-cast-profile[data-at-end="true"] .lx-profile-cta-start{opacity:0}
+#main .lx-cast .lx-cast-profile[data-at-end="true"] .lx-profile-cta-end{opacity:1}
+#main .lx-cast .lx-profile-home{bottom:0;left:0;width:100%}
 .lx-cast .lx-profile-caption{margin-top:24px;color:#e4dae9;text-align:center;font:500 10px/1.45 var(--mono,monospace);letter-spacing:.045em;text-transform:uppercase}
 @media(max-width:850px){.lx-cast .lx-cast-profile{max-width:310px;justify-self:center}.lx-profile-phone{transform:rotate(3deg)}}
-
 @media(max-width:600px){.lx-cast .lx-cast-profile{width:min(75vw,310px);margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){#main .lx-cast .lx-profile-cta{transition:none}}
 
 /* Image generation, using the original captured card animation on the Figma chat. */
 .lx-holo .lx-holo-device{position:relative;display:block;width:100%;aspect-ratio:786/1704;border-radius:12%/5.54%;overflow:hidden;isolation:isolate;background:#f7f7f7;box-shadow:0 22px 50px #0b152641}
