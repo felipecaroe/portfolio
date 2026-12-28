@@ -117,8 +117,7 @@
     if (!anchor) return;
     if (anchor.protocol === 'mailto:') window.recordPortfolioEvent('email_click');
     else if (anchor.origin === site.origin && anchor.pathname === `${site.pathname}contact.html`) {
-      const isQuote = new URL(anchor.href).searchParams.get('service') === 'brief';
-      window.recordPortfolioEvent(isQuote ? 'quote_request_click' : 'contact_click');
+      window.recordPortfolioEvent('contact_click');
     }
   });
 })();

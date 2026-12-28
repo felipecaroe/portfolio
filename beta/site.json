@@ -73,8 +73,8 @@
     },
     {
       "path": "contact.html",
-      "title": "Hire freelance UX/UI design support | Felipe Amorim",
-      "description": "Contact Felipe Amorim for senior freelance UX/UI design support on agency client briefs or product team projects in Europe and the UK.",
+      "title": "Contact | Felipe Amorim",
+      "description": "Get in touch with Felipe Amorim about design, AI, talks and the design community in Madrid.",
       "section": "contact",
       "compact_footer": true,
       "styles": [],
@@ -101,8 +101,8 @@
           "@type": "WebPage",
           "@id": "https://felipecaroe.github.io/portfolio/beta/contact.html#webpage",
           "url": "https://felipecaroe.github.io/portfolio/beta/contact.html",
-          "name": "Hire freelance UX/UI design support | Felipe Amorim",
-          "description": "Contact Felipe Amorim for senior freelance UX/UI design support on agency client briefs or product team projects in Europe and the UK.",
+          "name": "Contact | Felipe Amorim",
+          "description": "Get in touch with Felipe Amorim about design, AI, talks and the design community in Madrid.",
           "author": {
             "@id": "https://felipecaroe.github.io/portfolio/beta/#felipe"
           }
@@ -111,8 +111,8 @@
     },
     {
       "path": "index.html",
-      "title": "Principal Product Designer for agencies | AI & digital products | Felipe Amorim",
-      "description": "Principal product design and AI expertise for agencies and studios across Europe and the UK. From complex briefs to clear experiences and developer-ready design.",
+      "title": "Principal Product Designer · AI, systems and strategy | Felipe Amorim",
+      "description": "Felipe Amorim, Principal Product Designer at Luzia in Madrid. Selected work, design practice and ideas about AI interaction, products and systems.",
       "section": "",
       "compact_footer": false,
       "styles": [],
@@ -139,8 +139,8 @@
           "@type": "WebPage",
           "@id": "https://felipecaroe.github.io/portfolio/beta/#webpage",
           "url": "https://felipecaroe.github.io/portfolio/beta/",
-          "name": "Principal Product Designer for agencies | AI & digital products | Felipe Amorim",
-          "description": "Principal product design and AI expertise for agencies and studios across Europe and the UK. From complex briefs to clear experiences and developer-ready design.",
+          "name": "Principal Product Designer · AI, systems and strategy | Felipe Amorim",
+          "description": "Felipe Amorim, Principal Product Designer at Luzia in Madrid. Selected work, design practice and ideas about AI interaction, products and systems.",
           "author": {
             "@id": "https://felipecaroe.github.io/portfolio/beta/#felipe"
           }
@@ -213,8 +213,8 @@
     },
     {
       "path": "services/monthly-design.html",
-      "title": "Monthly freelance UX/UI for agencies | Felipe Amorim",
-      "description": "Monthly senior freelance UX/UI capacity for agency and studio client projects in Europe and the UK. Pricing discussed directly.",
+      "title": "Design practice | Felipe Amorim",
+      "description": "Explore Felipe Amorim’s approach to AI interaction, product design, systems and strategy.",
       "section": "services",
       "compact_footer": false,
       "styles": [],
@@ -241,31 +241,18 @@
           "@type": "WebPage",
           "@id": "https://felipecaroe.github.io/portfolio/beta/services/monthly-design.html#webpage",
           "url": "https://felipecaroe.github.io/portfolio/beta/services/monthly-design.html",
-          "name": "Monthly freelance UX/UI for agencies | Felipe Amorim",
-          "description": "Monthly senior freelance UX/UI capacity for agency and studio client projects in Europe and the UK. Pricing discussed directly.",
+          "name": "Design practice | Felipe Amorim",
+          "description": "Explore Felipe Amorim’s approach to AI interaction, product design, systems and strategy.",
           "author": {
             "@id": "https://felipecaroe.github.io/portfolio/beta/#felipe"
           }
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Monthly product design support",
-          "description": "Sixteen hours per month of senior UX/UI design for agency client projects, including flows, screens, reviews and developer handover.",
-          "provider": {
-            "@id": "https://felipecaroe.github.io/portfolio/beta/#felipe"
-          },
-          "areaServed": [
-            "Europe",
-            "United Kingdom"
-          ]
         }
       ]
     },
     {
       "path": "services/ux-ui-brief.html",
-      "title": "Focused AI product design and UX/UI brief | Felipe Amorim",
-      "description": "Focused UX/UI and AI interaction design for agency teams: one agreed flow, screen set or product review, shaped for developer handover.",
+      "title": "Design practice | Felipe Amorim",
+      "description": "Explore Felipe Amorim’s approach to AI interaction, product design, systems and strategy.",
       "section": "services",
       "compact_footer": false,
       "styles": [],
@@ -292,31 +279,18 @@
           "@type": "WebPage",
           "@id": "https://felipecaroe.github.io/portfolio/beta/services/ux-ui-brief.html#webpage",
           "url": "https://felipecaroe.github.io/portfolio/beta/services/ux-ui-brief.html",
-          "name": "Focused AI product design and UX/UI brief | Felipe Amorim",
-          "description": "A focused UX/UI or AI interaction design brief for agency and studio teams. Senior design on one agreed flow, screen set or product review; pricing discussed directly.",
+          "name": "Design practice | Felipe Amorim",
+          "description": "Explore Felipe Amorim’s approach to AI interaction, product design, systems and strategy.",
           "author": {
             "@id": "https://felipecaroe.github.io/portfolio/beta/#felipe"
           }
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Focused UX/UI and AI interaction design brief",
-          "description": "Up to four hours of senior UX/UI or AI interaction design for one agreed agency or product team brief, including handover and feedback within the allowance.",
-          "provider": {
-            "@id": "https://felipecaroe.github.io/portfolio/beta/#felipe"
-          },
-          "areaServed": [
-            "Europe",
-            "United Kingdom"
-          ]
         }
       ]
     },
     {
       "path": "services.html",
-      "title": "AI product design and UX/UI for agencies | Felipe Amorim",
-      "description": "Senior AI product design and UX/UI for agencies and studios across Europe and the UK. Focused briefs and monthly capacity; discuss pricing directly.",
+      "title": "Design practice · AI, products and systems | Felipe Amorim",
+      "description": "Felipe Amorim’s design practice: AI interaction, digital products, design systems, research, strategy and leadership.",
       "section": "services",
       "compact_footer": false,
       "styles": [],
@@ -343,32 +317,11 @@
           "@type": "WebPage",
           "@id": "https://felipecaroe.github.io/portfolio/beta/services.html#webpage",
           "url": "https://felipecaroe.github.io/portfolio/beta/services.html",
-          "name": "AI product design and UX/UI for agencies | Felipe Amorim",
-          "description": "Senior AI product design and UX/UI support for agencies and studios in Madrid, Europe and the UK. Focused briefs and monthly capacity, with pricing discussed directly.",
+          "name": "Design practice · AI, products and systems | Felipe Amorim",
+          "description": "Felipe Amorim’s design practice: AI interaction, digital products, design systems, research, strategy and leadership.",
           "author": {
             "@id": "https://felipecaroe.github.io/portfolio/beta/#felipe"
           }
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "AI and freelance product design support",
-          "description": "Senior product design for AI interactions, UX/UI flows, mobile and web interfaces, product reviews and early product direction.",
-          "serviceType": [
-            "AI product design",
-            "AI interaction design",
-            "UX/UI design",
-            "Product design",
-            "Product experience review",
-            "Product strategy"
-          ],
-          "provider": {
-            "@id": "https://felipecaroe.github.io/portfolio/beta/#felipe"
-          },
-          "areaServed": [
-            "Europe",
-            "United Kingdom"
-          ]
         }
       ]
     },

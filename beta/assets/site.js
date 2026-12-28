@@ -138,29 +138,10 @@ if (form) {
     if (!form.elements.source.value) form.elements.source.value = referralLabels[referralContext.utm_source];
   };
   applyReferral();
-  const requestedService = new URLSearchParams(window.location.search).get('service');
-  if (requestedService === 'agency') form.elements.service.value = 'Agency or studio client brief';
-  if (requestedService === 'monthly') form.elements.service.value = 'Monthly design support';
-  if (requestedService === 'product') form.elements.service.value = 'Product team project';
-
-  const isQuote = requestedService === 'brief';
-  if (isQuote) {
-    form.dataset.intent = 'quote';
-    form.elements.service.value = 'Focused UX/UI brief';
-    form.elements.service.selectedOptions[0].defaultSelected = true;
-    form.querySelectorAll('[data-full-brief]').forEach(field => { field.hidden = true; });
-    form.querySelector('#brief-form-heading').textContent = 'Request a UX/UI quote.';
-    form.querySelector('#brief-form-help').textContent = 'I’ll reply within two working days to discuss scope and pricing.';
-    form.querySelector('#brief-email-label').textContent = 'Email address';
-    form.querySelector('#brief-message-label').textContent = 'What would you like help with?';
-    form.elements.message.placeholder = 'A sentence or two about the flow, screen or UX problem.';
-    form.querySelector('#brief-submit-label').textContent = 'Send quote request';
-  }
-
-  const enquiryType = isQuote ? 'focused_quote' : 'project_enquiry';
+  const enquiryType = 'professional_contact';
   let formOpened = false;
   let formStarted = false;
-  const hasBriefContext = isQuote || ['agency', 'monthly', 'product'].includes(requestedService);
+  const hasBriefContext = new URLSearchParams(window.location.search).has('service');
   const showForm = (scroll = false) => {
     form.hidden = false;
     formTrigger?.setAttribute('aria-expanded', 'true');
@@ -173,7 +154,7 @@ if (form) {
     }
   };
 
-  const scrollToBrief = isQuote || window.location.hash === '#brief-form';
+  const scrollToBrief = window.location.hash === '#brief-form';
   if (hasBriefContext || scrollToBrief) showForm(scrollToBrief);
   else {
     form.hidden = true;
@@ -215,12 +196,12 @@ if (form) {
       if (!response.ok || !result.success) throw new Error(result.message || 'Submission failed.');
       form.reset();
       applyReferral();
-      status.textContent = 'Thanks. Your enquiry has been sent. I’ll reply within two working days.';
+      status.textContent = 'Thanks. Your message has been sent.';
       status.dataset.state = 'success';
       window.recordPortfolioEvent?.('generate_lead', { enquiry_type: enquiryType });
       formStarted = false;
     } catch {
-      status.replaceChildren('I couldn’t send your enquiry. Please try again or ', Object.assign(document.createElement('a'), { href: 'mailto:felipie@gmail.com?subject=Product%20design%20brief', textContent: 'email me directly' }), '.');
+      status.replaceChildren('I couldn’t send your enquiry. Please try again or ', Object.assign(document.createElement('a'), { href: 'mailto:felipie@gmail.com?subject=Hello%20Felipe', textContent: 'email me directly' }), '.');
       status.dataset.state = 'error';
     } finally {
       submit.disabled = false;
