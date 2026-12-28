@@ -230,7 +230,7 @@ def build(page):
     nav = "".join(
         f'<a href="{prefix}{target}"'
         + (' aria-current="page"' if key == page["section"] else "") + f'>{label}</a>'
-        for key, target, label in [("work", "work.html", "Work"), ("services", "services.html", "Services"),
+        for key, target, label in [("work", "work.html", "Work"), ("services", "services.html", "Practice"),
                                    ("leadership", "leadership.html", "About")]
     )
     header = partial("header.html", prefix).replace("{{NAV}}", nav).replace(

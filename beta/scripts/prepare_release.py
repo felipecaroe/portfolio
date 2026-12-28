@@ -9,6 +9,7 @@ OUTPUT=ROOT.parent/'.release/public'
 MANIFEST=json.loads((ROOT/'site.json').read_text())
 BASE=MANIFEST['base_url'].replace('/beta/','/')
 PAGES={p['path'] for p in MANIFEST['pages'] if p['path'] not in {'cases/drafts/index.html','cases/drafts/mi-mundo/index.html'}}
+LEGACY_ROUTES={'services/monthly-design.html','services/ux-ui-brief.html'}
 FORBIDDEN={'reviews','templates','scripts','content'}
 queue=list(PAGES);seen=set();missing=[]
 # Explicit assets requested by deployed JavaScript rather than static HTML.
@@ -57,7 +58,8 @@ while queue:
             s=s.replace(MANIFEST['base_url'],BASE)
             parser=References();parser.feed(s);refs=parser.refs
             refs.extend(re.findall(r'url\([\'\"]?([^\)\'\"]+)',s))
-            s=re.sub(r'<meta name="robots" content="[^"]*">','<meta name="robots" content="index,follow">',s)
+            robots='noindex,follow' if rel in LEGACY_ROUTES else 'index,follow'
+            s=re.sub(r'<meta name="robots" content="[^"]*">',f'<meta name="robots" content="{robots}">',s)
         elif src.suffix=='.css':refs=re.findall(r'url\([\'\"]?([^\)\'\"]+)',s)
         dst.write_text(s)
         for ref in refs:
@@ -65,7 +67,7 @@ while queue:
             if p:queue.append(str(p.relative_to(ROOT)))
     else:shutil.copy2(src,dst)
 if missing:raise SystemExit('Missing release dependencies: '+', '.join(missing))
-urls=[BASE+('' if p=='index.html' else p.removesuffix('index.html')) for p in sorted(PAGES)]
+urls=[BASE+('' if p=='index.html' else p.removesuffix('index.html')) for p in sorted(PAGES-LEGACY_ROUTES)]
 (OUTPUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
 (OUTPUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
 report={'base_url':BASE,'pages':sorted(PAGES),'files':len(seen),'missing':missing,'excluded':['reviews','templates','scripts','content','cases/drafts/index.html','cases/drafts/mi-mundo/index.html'],'note':'Prepared locally only. Beta remains noindex. Deploy this directory, never the whole repository.'}
